@@ -1,3 +1,7 @@
 <Solution>
   <Project Path="StudentTimeManagement.csproj" Id="9d2ae153-2b51-47b0-9e1d-06385484a310" />
+  <Project Path="src/StudentTimeManagement.Domain/StudentTimeManagement.Domain.csproj" Id="a1b2c3d4-1111-4a11-8111-111111111111" />
+  <Project Path="src/StudentTimeManagement.Application/StudentTimeManagement.Application.csproj" Id="a1b2c3d4-2222-4a22-8222-222222222222" />
+  <Project Path="src/StudentTimeManagement.Infrastructure/StudentTimeManagement.Infrastructure.csproj" Id="a1b2c3d4-3333-4a33-8333-333333333333" />
+  <Project Path="tests/StudentTimeManagement.Tests/StudentTimeManagement.Tests.csproj" Id="a1b2c3d4-4444-4a44-8444-444444444444" />
 </Solution>
