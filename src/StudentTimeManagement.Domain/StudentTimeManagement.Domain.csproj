@@ -32,5 +32,15 @@
     <Reference Include="System" />
     <Reference Include="System.Core" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Entities\Reminder.cs" />
+    <Compile Include="Entities\Subtask.cs" />
+    <Compile Include="Entities\TaskItem.cs" />
+    <Compile Include="Enums\Category.cs" />
+    <Compile Include="Enums\Priority.cs" />
+    <Compile Include="Enums\ReminderType.cs" />
+    <Compile Include="Enums\TaskStatus.cs" />
+    <Compile Include="Interfaces\IPriorityCalculator.cs" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
