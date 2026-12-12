@@ -33,6 +33,7 @@ namespace StudentTimeManagement.Application.Services
         public IList<TaskItem> GetTasks(string ownerId)
         {
             ValidateOwnerId(ownerId);
+            Reload();
 
             return _tasks
                 .Where(task => task.OwnerId == ownerId)
@@ -43,6 +44,7 @@ namespace StudentTimeManagement.Application.Services
         public TaskItem GetTaskById(string ownerId, string taskId)
         {
             ValidateOwnerId(ownerId);
+            Reload();
 
             if (string.IsNullOrWhiteSpace(taskId))
                 throw new ArgumentException("Task ID cannot be empty.", "taskId");
@@ -53,6 +55,8 @@ namespace StudentTimeManagement.Application.Services
 
         public void AddTask(TaskItem task, DateTime now)
         {
+            Reload();
+
             if (task == null)
                 throw new ArgumentNullException("task");
 
@@ -66,6 +70,8 @@ namespace StudentTimeManagement.Application.Services
 
         public bool UpdateTask(TaskItem task, DateTime now)
         {
+            Reload();
+
             if (task == null)
                 throw new ArgumentNullException("task");
 
@@ -108,10 +114,21 @@ namespace StudentTimeManagement.Application.Services
 
         public void RefreshCalculatedPriorities(DateTime now)
         {
+            Reload();
+
             foreach (TaskItem task in _tasks)
                 task.UpdateCalculatedPriority(_priorityCalculator, now);
 
             Save();
+        }
+
+        private void Reload()
+        {
+            IList<TaskItem> loadedTasks = _storage.LoadTasks();
+            _tasks.Clear();
+
+            if (loadedTasks != null)
+                _tasks.AddRange(loadedTasks);
         }
 
         private void Save()
