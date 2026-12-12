@@ -10,7 +10,6 @@ namespace StudentTimeManagement.Application.Services
     public sealed class ReminderManager
     {
         private readonly IStorage _storage;
-        private readonly List<TaskItem> _tasks;
 
         public ReminderManager(IStorage storage)
         {
@@ -18,19 +17,15 @@ namespace StudentTimeManagement.Application.Services
                 throw new ArgumentNullException("storage");
 
             _storage = storage;
-            IList<TaskItem> loadedTasks = storage.LoadTasks();
-            _tasks = loadedTasks == null
-                ? new List<TaskItem>()
-                : new List<TaskItem>(loadedTasks);
         }
 
         public int ScheduleAutomaticReminders(string ownerId)
         {
             ValidateOwnerId(ownerId);
-
+            List<TaskItem> tasks = LoadTasks();
             int changes = 0;
 
-            foreach (TaskItem task in _tasks.Where(
+            foreach (TaskItem task in tasks.Where(
                 item => item.OwnerId == ownerId
                     && item.Status != TaskStatus.Completed
                     && item.Deadline.HasValue))
@@ -56,7 +51,7 @@ namespace StudentTimeManagement.Application.Services
             }
 
             if (changes > 0)
-                Save();
+                _storage.SaveTasks(tasks);
 
             return changes;
         }
@@ -68,8 +63,9 @@ namespace StudentTimeManagement.Application.Services
             string note)
         {
             ValidateOwnerId(ownerId);
+            List<TaskItem> tasks = LoadTasks();
+            TaskItem task = FindTask(tasks, ownerId, taskId);
 
-            TaskItem task = FindTask(ownerId, taskId);
             if (task == null)
                 throw new InvalidOperationException("Task was not found.");
 
@@ -81,17 +77,17 @@ namespace StudentTimeManagement.Application.Services
                 note);
 
             task.AddReminder(reminder);
-            Save();
+            _storage.SaveTasks(tasks);
             return reminder;
         }
 
         public IList<Reminder> GetDueReminders(string ownerId, DateTime now)
         {
             ValidateOwnerId(ownerId);
-
+            List<TaskItem> tasks = LoadTasks();
             List<Reminder> dueReminders = new List<Reminder>();
 
-            foreach (TaskItem task in _tasks.Where(
+            foreach (TaskItem task in tasks.Where(
                 item => item.OwnerId == ownerId
                     && item.Status != TaskStatus.Completed))
             {
@@ -106,23 +102,29 @@ namespace StudentTimeManagement.Application.Services
             }
 
             if (dueReminders.Count > 0)
-                Save();
+                _storage.SaveTasks(tasks);
 
             return dueReminders;
         }
 
-        private TaskItem FindTask(string ownerId, string taskId)
+        private List<TaskItem> LoadTasks()
+        {
+            IList<TaskItem> loadedTasks = _storage.LoadTasks();
+            return loadedTasks == null
+                ? new List<TaskItem>()
+                : new List<TaskItem>(loadedTasks);
+        }
+
+        private static TaskItem FindTask(
+            IList<TaskItem> tasks,
+            string ownerId,
+            string taskId)
         {
             if (string.IsNullOrWhiteSpace(taskId))
                 throw new ArgumentException("Task ID cannot be empty.", "taskId");
 
-            return _tasks.FirstOrDefault(
+            return tasks.FirstOrDefault(
                 task => task.OwnerId == ownerId && task.TaskId == taskId);
-        }
-
-        private void Save()
-        {
-            _storage.SaveTasks(new List<TaskItem>(_tasks));
         }
 
         private static void ValidateOwnerId(string ownerId)
