@@ -24,9 +24,10 @@ namespace StudentTimeManagement.Application.Services
 
             _storage = storage;
             _priorityCalculator = priorityCalculator;
-            _tasks = storage.LoadTasks() == null
+            IList<TaskItem> loadedTasks = storage.LoadTasks();
+            _tasks = loadedTasks == null
                 ? new List<TaskItem>()
-                : new List<TaskItem>(storage.LoadTasks());
+                : new List<TaskItem>(loadedTasks);
         }
 
         public IList<TaskItem> GetTasks(string ownerId)
