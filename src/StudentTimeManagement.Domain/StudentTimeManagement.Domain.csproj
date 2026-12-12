@@ -36,6 +36,11 @@
     <Compile Include="Entities\Reminder.cs" />
     <Compile Include="Entities\Subtask.cs" />
     <Compile Include="Entities\TaskItem.cs" />
+    <Compile Include="Entities\AcademicTask.cs" />
+    <Compile Include="Entities\WorkTask.cs" />
+    <Compile Include="Entities\PersonalTask.cs" />
+    <Compile Include="Entities\EventTask.cs" />
+    <Compile Include="Entities\OrganisationalTask.cs" />
     <Compile Include="Enums\Category.cs" />
     <Compile Include="Enums\Priority.cs" />
     <Compile Include="Enums\ReminderType.cs" />
