@@ -76,5 +76,15 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="src\StudentTimeManagement.Application\StudentTimeManagement.Application.csproj">
+      <Project>{A1B2C3D4-2222-4A22-8222-222222222222}</Project>
+      <Name>StudentTimeManagement.Application</Name>
+    </ProjectReference>
+    <ProjectReference Include="src\StudentTimeManagement.Infrastructure\StudentTimeManagement.Infrastructure.csproj">
+      <Project>{A1B2C3D4-3333-4A33-8333-333333333333}</Project>
+      <Name>StudentTimeManagement.Infrastructure</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
