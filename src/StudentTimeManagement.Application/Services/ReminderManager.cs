@@ -25,14 +25,23 @@ namespace StudentTimeManagement.Application.Services
             List<TaskItem> tasks = LoadTasks();
             int changes = 0;
 
-            foreach (TaskItem task in tasks.Where(
-                item => item.OwnerId == ownerId
-                    && item.Status != TaskStatus.Completed
-                    && item.Deadline.HasValue))
+            foreach (TaskItem task in tasks.Where(item => item.OwnerId == ownerId))
             {
-                DateTime reminderTime = task.Deadline.Value - task.ReminderLeadTime;
                 Reminder existing = task.Reminders.FirstOrDefault(
                     reminder => reminder.Type == ReminderType.Automatic);
+
+                if (task.Status == TaskStatus.Completed || !task.Deadline.HasValue)
+                {
+                    if (existing != null)
+                    {
+                        task.RemoveReminder(existing.ReminderId);
+                        changes++;
+                    }
+
+                    continue;
+                }
+
+                DateTime reminderTime = task.Deadline.Value - task.ReminderLeadTime;
 
                 if (existing != null && existing.ReminderTime == reminderTime)
                     continue;
