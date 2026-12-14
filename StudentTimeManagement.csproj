@@ -52,6 +52,12 @@
     <Compile Include="Forms\FrmAddEditTask.Designer.cs">
       <DependentUpon>FrmAddEditTask.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmCalendar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCalendar.Designer.cs">
+      <DependentUpon>FrmCalendar.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -70,6 +76,12 @@
     <Compile Include="Forms\FrmRegister.Designer.cs">
       <DependentUpon>FrmRegister.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmTaskDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmTaskDetails.Designer.cs">
+      <DependentUpon>FrmTaskDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmTasks.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -79,9 +91,18 @@
     <Compile Include="Forms\UI\RoundedButton.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Forms\UI\RoundedProgressBar.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Forms\UI\UiDrawing.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Forms\FrmAddEditTask.resx">
+      <DependentUpon>FrmAddEditTask.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmCalendar.resx">
+      <DependentUpon>FrmCalendar.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmDashboard.resx">
       <DependentUpon>FrmDashboard.cs</DependentUpon>
     </EmbeddedResource>
