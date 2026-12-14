@@ -97,9 +97,9 @@
             this.lblAppName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.lblAppName.Location = new System.Drawing.Point(40, 34);
             this.lblAppName.Name = "lblAppName";
-            this.lblAppName.Size = new System.Drawing.Size(283, 30);
+            this.lblAppName.Size = new System.Drawing.Size(295, 30);
             this.lblAppName.TabIndex = 0;
-            this.lblAppName.Text = "Student Time Managment";
+            this.lblAppName.Text = "Student Time Management";
             // 
             // lblWelcome
             // 
@@ -109,8 +109,9 @@
             this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
             this.lblWelcome.Location = new System.Drawing.Point(40, 70);
             this.lblWelcome.Name = "lblWelcome";
-            this.lblWelcome.Size = new System.Drawing.Size(0, 50);
+            this.lblWelcome.Size = new System.Drawing.Size(389, 50);
             this.lblWelcome.TabIndex = 1;
+            this.lblWelcome.Text = "Welcome to our app!";
             // 
             // lblSubtitle
             // 
@@ -120,8 +121,9 @@
             this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(163)))), ((int)(((byte)(175)))));
             this.lblSubtitle.Location = new System.Drawing.Point(40, 116);
             this.lblSubtitle.Name = "lblSubtitle";
-            this.lblSubtitle.Size = new System.Drawing.Size(0, 23);
+            this.lblSubtitle.Size = new System.Drawing.Size(219, 23);
             this.lblSubtitle.TabIndex = 2;
+            this.lblSubtitle.Text = "Please create your account.";
             // 
             // lblStudentId
             // 
@@ -313,8 +315,9 @@
             this.chkShowPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(163)))), ((int)(((byte)(175)))));
             this.chkShowPassword.Location = new System.Drawing.Point(40, 400);
             this.chkShowPassword.Name = "chkShowPassword";
-            this.chkShowPassword.Size = new System.Drawing.Size(18, 17);
+            this.chkShowPassword.Size = new System.Drawing.Size(141, 25);
             this.chkShowPassword.TabIndex = 13;
+            this.chkShowPassword.Text = "Show Password";
             this.chkShowPassword.UseVisualStyleBackColor = false;
             this.chkShowPassword.CheckedChanged += new System.EventHandler(this.chkShowPassword_CheckedChanged);
             // 
@@ -332,6 +335,7 @@
             this.btnRegister.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(64)))), ((int)(((byte)(175)))));
             this.btnRegister.Size = new System.Drawing.Size(540, 46);
             this.btnRegister.TabIndex = 14;
+            this.btnRegister.Text = "Create Account ";
             this.btnRegister.UseVisualStyleBackColor = false;
             this.btnRegister.Click += new System.EventHandler(this.btnRegister_Click);
             // 
