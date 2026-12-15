@@ -35,6 +35,10 @@
 
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Persistence\Json\JsonUserRepository.cs" />
+    <Compile Include="Storage\Pbkdf2PasswordHasher.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\StudentTimeManagement.Domain\StudentTimeManagement.Domain.csproj">
       <Project>{A1B2C3D4-1111-4A11-8111-111111111111}</Project>
       <Name>StudentTimeManagement.Domain</Name>
