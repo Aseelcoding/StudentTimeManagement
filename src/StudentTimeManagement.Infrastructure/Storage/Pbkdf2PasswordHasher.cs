@@ -8,7 +8,7 @@ namespace StudentTimeManagement.Infrastructure.Storage
     {
         private const int SaltSize = 16;
         private const int HashSize = 32;
-        private const int Iterations = 150000;
+        private const int Iterations = 600000;
 
         public PasswordHashResult Hash(string password)
         {
@@ -22,7 +22,7 @@ namespace StudentTimeManagement.Infrastructure.Storage
 
             byte[] hash;
             using (Rfc2898DeriveBytes deriveBytes =
-                new Rfc2898DeriveBytes(password, salt, Iterations))
+                new Rfc2898DeriveBytes(password, salt, Iterations, HashAlgorithmName.SHA256))
             {
                 hash = deriveBytes.GetBytes(HashSize);
             }
