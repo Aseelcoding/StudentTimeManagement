@@ -32,24 +32,8 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.pnlSidebar = new System.Windows.Forms.Panel();
-            this.pnlNav = new System.Windows.Forms.Panel();
-            this.tlpNav = new System.Windows.Forms.TableLayoutPanel();
-            this.btnDashboard = new StudentTimeManagement.Forms.UI.RoundedButton();
-            this.btnTasks = new StudentTimeManagement.Forms.UI.RoundedButton();
-            this.btnCalendar = new StudentTimeManagement.Forms.UI.RoundedButton();
-            this.btnReminders = new StudentTimeManagement.Forms.UI.RoundedButton();
-            this.btnProfile = new StudentTimeManagement.Forms.UI.RoundedButton();
-            this.btnLogout = new StudentTimeManagement.Forms.UI.RoundedButton();
-            this.lblAppName = new System.Windows.Forms.Label();
             this.pnlMain = new System.Windows.Forms.Panel();
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
-            this.pnlTopBar = new System.Windows.Forms.Panel();
-            this.tlpTopBar = new System.Windows.Forms.TableLayoutPanel();
-            this.tlpUserInfo = new System.Windows.Forms.TableLayoutPanel();
-            this.lblUserName = new System.Windows.Forms.Label();
-            this.lblCurrentDate = new System.Windows.Forms.Label();
-            this.btnSettings = new StudentTimeManagement.Forms.UI.RoundedButton();
             this.pnlPageHeader = new System.Windows.Forms.Panel();
             this.tlpPageHeader = new System.Windows.Forms.TableLayoutPanel();
             this.tlpPageHeaderText = new System.Windows.Forms.TableLayoutPanel();
@@ -105,14 +89,8 @@
             this.btnViewDetails = new StudentTimeManagement.Forms.UI.RoundedButton();
             this.btnEditTask = new StudentTimeManagement.Forms.UI.RoundedButton();
             this.btnDeleteTask = new StudentTimeManagement.Forms.UI.RoundedButton();
-            this.pnlSidebar.SuspendLayout();
-            this.pnlNav.SuspendLayout();
-            this.tlpNav.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.tlpMain.SuspendLayout();
-            this.pnlTopBar.SuspendLayout();
-            this.tlpTopBar.SuspendLayout();
-            this.tlpUserInfo.SuspendLayout();
             this.pnlPageHeader.SuspendLayout();
             this.tlpPageHeader.SuspendLayout();
             this.tlpPageHeaderText.SuspendLayout();
@@ -136,185 +114,32 @@
             this.tlpTaskActions.SuspendLayout();
             this.SuspendLayout();
             // 
-            // pnlSidebar
             // 
-            this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.pnlSidebar.Controls.Add(this.pnlNav);
-            this.pnlSidebar.Controls.Add(this.btnLogout);
-            this.pnlSidebar.Controls.Add(this.lblAppName);
-            this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Left;
-            this.pnlSidebar.Location = new System.Drawing.Point(0, 0);
-            this.pnlSidebar.Name = "pnlSidebar";
-            this.pnlSidebar.Padding = new System.Windows.Forms.Padding(12, 16, 12, 16);
-            this.pnlSidebar.Size = new System.Drawing.Size(230, 850);
-            this.pnlSidebar.TabIndex = 0;
             // 
-            // pnlNav
             // 
-            this.pnlNav.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.pnlNav.Controls.Add(this.tlpNav);
-            this.pnlNav.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlNav.Location = new System.Drawing.Point(12, 76);
-            this.pnlNav.Name = "pnlNav";
-            this.pnlNav.Size = new System.Drawing.Size(206, 718);
-            this.pnlNav.TabIndex = 1;
             // 
-            // tlpNav
             // 
-            this.tlpNav.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.tlpNav.ColumnCount = 1;
-            this.tlpNav.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpNav.Controls.Add(this.btnDashboard, 0, 0);
-            this.tlpNav.Controls.Add(this.btnTasks, 0, 1);
-            this.tlpNav.Controls.Add(this.btnCalendar, 0, 2);
-            this.tlpNav.Controls.Add(this.btnReminders, 0, 3);
-            this.tlpNav.Controls.Add(this.btnProfile, 0, 4);
-            this.tlpNav.Dock = System.Windows.Forms.DockStyle.Top;
-            this.tlpNav.Location = new System.Drawing.Point(0, 0);
-            this.tlpNav.Name = "tlpNav";
-            this.tlpNav.Padding = new System.Windows.Forms.Padding(0, 12, 0, 0);
-            this.tlpNav.RowCount = 5;
-            this.tlpNav.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
-            this.tlpNav.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
-            this.tlpNav.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
-            this.tlpNav.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
-            this.tlpNav.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
-            this.tlpNav.Size = new System.Drawing.Size(206, 242);
-            this.tlpNav.TabIndex = 0;
             // 
-            // btnDashboard
             // 
-            this.btnDashboard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnDashboard.CornerRadius = 8;
-            this.btnDashboard.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnDashboard.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDashboard.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnDashboard.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.btnDashboard.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnDashboard.Location = new System.Drawing.Point(0, 12);
-            this.btnDashboard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-            this.btnDashboard.Name = "btnDashboard";
-            this.btnDashboard.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnDashboard.Size = new System.Drawing.Size(206, 40);
-            this.btnDashboard.TabIndex = 0;
-            this.btnDashboard.Text = "Dashboard";
-            this.btnDashboard.UseVisualStyleBackColor = false;
             // 
-            // btnTasks
             // 
-            this.btnTasks.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.btnTasks.CornerRadius = 8;
-            this.btnTasks.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnTasks.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnTasks.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTasks.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnTasks.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.btnTasks.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(78)))), ((int)(((byte)(216)))));
-            this.btnTasks.Location = new System.Drawing.Point(0, 58);
-            this.btnTasks.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-            this.btnTasks.Name = "btnTasks";
-            this.btnTasks.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(78)))), ((int)(((byte)(216)))));
-            this.btnTasks.Size = new System.Drawing.Size(206, 40);
-            this.btnTasks.TabIndex = 1;
-            this.btnTasks.Text = "My Tasks";
-            this.btnTasks.UseVisualStyleBackColor = false;
             // 
-            // btnCalendar
             // 
-            this.btnCalendar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnCalendar.CornerRadius = 8;
-            this.btnCalendar.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnCalendar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnCalendar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCalendar.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnCalendar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.btnCalendar.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnCalendar.Location = new System.Drawing.Point(0, 104);
-            this.btnCalendar.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-            this.btnCalendar.Name = "btnCalendar";
-            this.btnCalendar.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnCalendar.Size = new System.Drawing.Size(206, 40);
-            this.btnCalendar.TabIndex = 2;
-            this.btnCalendar.Text = "Calendar";
-            this.btnCalendar.UseVisualStyleBackColor = false;
             // 
-            // btnReminders
             // 
-            this.btnReminders.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnReminders.CornerRadius = 8;
-            this.btnReminders.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnReminders.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnReminders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReminders.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnReminders.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.btnReminders.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnReminders.Location = new System.Drawing.Point(0, 150);
-            this.btnReminders.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-            this.btnReminders.Name = "btnReminders";
-            this.btnReminders.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnReminders.Size = new System.Drawing.Size(206, 40);
-            this.btnReminders.TabIndex = 3;
-            this.btnReminders.Text = "Reminders";
-            this.btnReminders.UseVisualStyleBackColor = false;
             // 
-            // btnProfile
             // 
-            this.btnProfile.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnProfile.CornerRadius = 8;
-            this.btnProfile.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnProfile.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnProfile.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnProfile.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnProfile.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.btnProfile.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnProfile.Location = new System.Drawing.Point(0, 196);
-            this.btnProfile.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
-            this.btnProfile.Name = "btnProfile";
-            this.btnProfile.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnProfile.Size = new System.Drawing.Size(206, 40);
-            this.btnProfile.TabIndex = 4;
-            this.btnProfile.Text = "My Profile";
-            this.btnProfile.UseVisualStyleBackColor = false;
             // 
-            // btnLogout
             // 
-            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnLogout.CornerRadius = 8;
-            this.btnLogout.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogout.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnLogout.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.btnLogout.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnLogout.Location = new System.Drawing.Point(12, 794);
-            this.btnLogout.Name = "btnLogout";
-            this.btnLogout.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnLogout.Size = new System.Drawing.Size(206, 40);
-            this.btnLogout.TabIndex = 2;
-            this.btnLogout.Text = "Logout";
-            this.btnLogout.UseVisualStyleBackColor = false;
             // 
-            // lblAppName
             // 
-            this.lblAppName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.lblAppName.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblAppName.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.lblAppName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.lblAppName.Location = new System.Drawing.Point(12, 16);
-            this.lblAppName.Name = "lblAppName";
-            this.lblAppName.Padding = new System.Windows.Forms.Padding(4, 0, 0, 0);
-            this.lblAppName.Size = new System.Drawing.Size(206, 60);
-            this.lblAppName.TabIndex = 0;
-            this.lblAppName.Text = "Student Time";
-            this.lblAppName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // pnlMain
             // 
             this.pnlMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
             this.pnlMain.Controls.Add(this.tlpMain);
             this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlMain.Location = new System.Drawing.Point(230, 0);
+            this.pnlMain.Location = new System.Drawing.Point(0, 0);
             this.pnlMain.Name = "pnlMain";
             this.pnlMain.Size = new System.Drawing.Size(1136, 850);
             this.pnlMain.TabIndex = 1;
@@ -324,7 +149,6 @@
             this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
             this.tlpMain.ColumnCount = 1;
             this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpMain.Controls.Add(this.pnlTopBar, 0, 0);
             this.tlpMain.Controls.Add(this.pnlPageHeader, 0, 1);
             this.tlpMain.Controls.Add(this.tlpTaskStatistics, 0, 2);
             this.tlpMain.Controls.Add(this.pnlFilters, 0, 3);
@@ -333,8 +157,7 @@
             this.tlpMain.Location = new System.Drawing.Point(0, 0);
             this.tlpMain.Name = "tlpMain";
             this.tlpMain.Padding = new System.Windows.Forms.Padding(24, 20, 24, 20);
-            this.tlpMain.RowCount = 5;
-            this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 62F));
+            this.tlpMain.RowCount = 4;
             this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 88F));
             this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 120F));
             this.tlpMain.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 118F));
@@ -342,96 +165,17 @@
             this.tlpMain.Size = new System.Drawing.Size(1136, 850);
             this.tlpMain.TabIndex = 0;
             // 
-            // pnlTopBar
             // 
-            this.pnlTopBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.pnlTopBar.Controls.Add(this.tlpTopBar);
-            this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlTopBar.Location = new System.Drawing.Point(24, 20);
-            this.pnlTopBar.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
-            this.pnlTopBar.Name = "pnlTopBar";
-            this.pnlTopBar.Size = new System.Drawing.Size(1088, 54);
-            this.pnlTopBar.TabIndex = 0;
             // 
-            // tlpTopBar
             // 
-            this.tlpTopBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.tlpTopBar.ColumnCount = 2;
-            this.tlpTopBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpTopBar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 110F));
-            this.tlpTopBar.Controls.Add(this.tlpUserInfo, 0, 0);
-            this.tlpTopBar.Controls.Add(this.btnSettings, 1, 0);
-            this.tlpTopBar.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpTopBar.Location = new System.Drawing.Point(0, 0);
-            this.tlpTopBar.Name = "tlpTopBar";
-            this.tlpTopBar.RowCount = 1;
-            this.tlpTopBar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpTopBar.Size = new System.Drawing.Size(1088, 54);
-            this.tlpTopBar.TabIndex = 0;
             // 
-            // tlpUserInfo
             // 
-            this.tlpUserInfo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.tlpUserInfo.ColumnCount = 1;
-            this.tlpUserInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpUserInfo.Controls.Add(this.lblUserName, 0, 0);
-            this.tlpUserInfo.Controls.Add(this.lblCurrentDate, 0, 1);
-            this.tlpUserInfo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tlpUserInfo.Location = new System.Drawing.Point(0, 0);
-            this.tlpUserInfo.Margin = new System.Windows.Forms.Padding(0);
-            this.tlpUserInfo.Name = "tlpUserInfo";
-            this.tlpUserInfo.RowCount = 2;
-            this.tlpUserInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tlpUserInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tlpUserInfo.Size = new System.Drawing.Size(978, 54);
-            this.tlpUserInfo.TabIndex = 0;
             // 
-            // lblUserName
             // 
-            this.lblUserName.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.lblUserName.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblUserName.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblUserName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.lblUserName.Location = new System.Drawing.Point(0, 0);
-            this.lblUserName.Margin = new System.Windows.Forms.Padding(0);
-            this.lblUserName.Name = "lblUserName";
-            this.lblUserName.Size = new System.Drawing.Size(978, 27);
-            this.lblUserName.TabIndex = 0;
-            this.lblUserName.Text = "Welcome, Student";
-            this.lblUserName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // lblCurrentDate
             // 
-            this.lblCurrentDate.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
-            this.lblCurrentDate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblCurrentDate.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblCurrentDate.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(163)))), ((int)(((byte)(175)))));
-            this.lblCurrentDate.Location = new System.Drawing.Point(0, 27);
-            this.lblCurrentDate.Margin = new System.Windows.Forms.Padding(0);
-            this.lblCurrentDate.Name = "lblCurrentDate";
-            this.lblCurrentDate.Size = new System.Drawing.Size(978, 27);
-            this.lblCurrentDate.TabIndex = 1;
-            this.lblCurrentDate.Text = "Monday, December 14, 2026";
-            this.lblCurrentDate.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // btnSettings
             // 
-            this.btnSettings.Anchor = System.Windows.Forms.AnchorStyles.Right;
-            this.btnSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
-            this.btnSettings.CornerRadius = 8;
-            this.btnSettings.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnSettings.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSettings.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnSettings.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
-            this.btnSettings.HoverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnSettings.Location = new System.Drawing.Point(992, 10);
-            this.btnSettings.Margin = new System.Windows.Forms.Padding(0);
-            this.btnSettings.Name = "btnSettings";
-            this.btnSettings.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(65)))), ((int)(((byte)(81)))));
-            this.btnSettings.Size = new System.Drawing.Size(96, 34);
-            this.btnSettings.TabIndex = 1;
-            this.btnSettings.Text = "Settings";
-            this.btnSettings.UseVisualStyleBackColor = false;
             // 
             // pnlPageHeader
             // 
@@ -1305,7 +1049,6 @@
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
             this.ClientSize = new System.Drawing.Size(1366, 850);
             this.Controls.Add(this.pnlMain);
-            this.Controls.Add(this.pnlSidebar);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.MinimumSize = new System.Drawing.Size(1100, 700);
@@ -1315,14 +1058,8 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.FrmTasks_Load);
             this.Resize += new System.EventHandler(this.FrmTasks_Resize);
-            this.pnlSidebar.ResumeLayout(false);
-            this.pnlNav.ResumeLayout(false);
-            this.tlpNav.ResumeLayout(false);
             this.pnlMain.ResumeLayout(false);
             this.tlpMain.ResumeLayout(false);
-            this.pnlTopBar.ResumeLayout(false);
-            this.tlpTopBar.ResumeLayout(false);
-            this.tlpUserInfo.ResumeLayout(false);
             this.pnlPageHeader.ResumeLayout(false);
             this.tlpPageHeader.ResumeLayout(false);
             this.tlpPageHeaderText.ResumeLayout(false);
@@ -1351,24 +1088,8 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel pnlSidebar;
-        private System.Windows.Forms.Label lblAppName;
-        private System.Windows.Forms.Panel pnlNav;
-        private System.Windows.Forms.TableLayoutPanel tlpNav;
-        private StudentTimeManagement.Forms.UI.RoundedButton btnDashboard;
-        private StudentTimeManagement.Forms.UI.RoundedButton btnTasks;
-        private StudentTimeManagement.Forms.UI.RoundedButton btnCalendar;
-        private StudentTimeManagement.Forms.UI.RoundedButton btnReminders;
-        private StudentTimeManagement.Forms.UI.RoundedButton btnProfile;
-        private StudentTimeManagement.Forms.UI.RoundedButton btnLogout;
         private System.Windows.Forms.Panel pnlMain;
         private System.Windows.Forms.TableLayoutPanel tlpMain;
-        private System.Windows.Forms.Panel pnlTopBar;
-        private System.Windows.Forms.TableLayoutPanel tlpTopBar;
-        private System.Windows.Forms.TableLayoutPanel tlpUserInfo;
-        private System.Windows.Forms.Label lblUserName;
-        private System.Windows.Forms.Label lblCurrentDate;
-        private StudentTimeManagement.Forms.UI.RoundedButton btnSettings;
         private System.Windows.Forms.Panel pnlPageHeader;
         private System.Windows.Forms.TableLayoutPanel tlpPageHeader;
         private System.Windows.Forms.TableLayoutPanel tlpPageHeaderText;
