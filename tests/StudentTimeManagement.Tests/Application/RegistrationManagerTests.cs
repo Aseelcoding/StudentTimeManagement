@@ -53,7 +53,7 @@ namespace StudentTimeManagement.Tests.Application
         {
             public PasswordHashResult Hash(string password)
             {
-                return new PasswordHashResult("hash", "salt", 150000);
+                return new PasswordHashResult("hash", "salt", 600000);
             }
         }
     }
