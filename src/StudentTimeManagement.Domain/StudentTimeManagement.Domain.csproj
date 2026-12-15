@@ -33,7 +33,8 @@
     <Reference Include="System.Core" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Entities\Reminder.cs" />    <Compile Include="Entities\StudentAccount.cs" />
+    <Compile Include="Entities\Reminder.cs" />
+    <Compile Include="Entities\StudentAccount.cs" />
 
     <Compile Include="Entities\Subtask.cs" />
     <Compile Include="Entities\TaskItem.cs" />
