@@ -162,11 +162,61 @@ namespace StudentTimeManagement.Forms
             this.btnReminders.Text = "Reminders";
             this.btnProfile.Name = "btnProfile";
             this.btnProfile.Text = "My Profile";
-            ConfigureNavigationButton(this.btnDashboard);
-            ConfigureNavigationButton(this.btnTasks);
-            ConfigureNavigationButton(this.btnCalendar);
-            ConfigureNavigationButton(this.btnReminders);
-            ConfigureNavigationButton(this.btnProfile);
+            this.btnDashboard.BackColor = Color.FromArgb(31, 41, 55);
+            this.btnDashboard.CornerRadius = 8;
+            this.btnDashboard.FlatStyle = FlatStyle.Flat;
+            this.btnDashboard.Font = new Font("Segoe UI", 10F);
+            this.btnDashboard.ForeColor = Color.FromArgb(249, 250, 251);
+            this.btnDashboard.Height = 42;
+            this.btnDashboard.HoverBackColor = Color.FromArgb(55, 65, 81);
+            this.btnDashboard.Margin = new Padding(0, 0, 0, 8);
+            this.btnDashboard.PressedBackColor = Color.FromArgb(29, 78, 216);
+            this.btnDashboard.UseVisualStyleBackColor = false;
+            this.btnDashboard.Width = 202;
+            this.btnTasks.BackColor = Color.FromArgb(31, 41, 55);
+            this.btnTasks.CornerRadius = 8;
+            this.btnTasks.FlatStyle = FlatStyle.Flat;
+            this.btnTasks.Font = new Font("Segoe UI", 10F);
+            this.btnTasks.ForeColor = Color.FromArgb(249, 250, 251);
+            this.btnTasks.Height = 42;
+            this.btnTasks.HoverBackColor = Color.FromArgb(55, 65, 81);
+            this.btnTasks.Margin = new Padding(0, 0, 0, 8);
+            this.btnTasks.PressedBackColor = Color.FromArgb(29, 78, 216);
+            this.btnTasks.UseVisualStyleBackColor = false;
+            this.btnTasks.Width = 202;
+            this.btnCalendar.BackColor = Color.FromArgb(31, 41, 55);
+            this.btnCalendar.CornerRadius = 8;
+            this.btnCalendar.FlatStyle = FlatStyle.Flat;
+            this.btnCalendar.Font = new Font("Segoe UI", 10F);
+            this.btnCalendar.ForeColor = Color.FromArgb(249, 250, 251);
+            this.btnCalendar.Height = 42;
+            this.btnCalendar.HoverBackColor = Color.FromArgb(55, 65, 81);
+            this.btnCalendar.Margin = new Padding(0, 0, 0, 8);
+            this.btnCalendar.PressedBackColor = Color.FromArgb(29, 78, 216);
+            this.btnCalendar.UseVisualStyleBackColor = false;
+            this.btnCalendar.Width = 202;
+            this.btnReminders.BackColor = Color.FromArgb(31, 41, 55);
+            this.btnReminders.CornerRadius = 8;
+            this.btnReminders.FlatStyle = FlatStyle.Flat;
+            this.btnReminders.Font = new Font("Segoe UI", 10F);
+            this.btnReminders.ForeColor = Color.FromArgb(249, 250, 251);
+            this.btnReminders.Height = 42;
+            this.btnReminders.HoverBackColor = Color.FromArgb(55, 65, 81);
+            this.btnReminders.Margin = new Padding(0, 0, 0, 8);
+            this.btnReminders.PressedBackColor = Color.FromArgb(29, 78, 216);
+            this.btnReminders.UseVisualStyleBackColor = false;
+            this.btnReminders.Width = 202;
+            this.btnProfile.BackColor = Color.FromArgb(31, 41, 55);
+            this.btnProfile.CornerRadius = 8;
+            this.btnProfile.FlatStyle = FlatStyle.Flat;
+            this.btnProfile.Font = new Font("Segoe UI", 10F);
+            this.btnProfile.ForeColor = Color.FromArgb(249, 250, 251);
+            this.btnProfile.Height = 42;
+            this.btnProfile.HoverBackColor = Color.FromArgb(55, 65, 81);
+            this.btnProfile.Margin = new Padding(0, 0, 0, 8);
+            this.btnProfile.PressedBackColor = Color.FromArgb(29, 78, 216);
+            this.btnProfile.UseVisualStyleBackColor = false;
+            this.btnProfile.Width = 202;
             // 
             // btnLogout
             // 
@@ -280,19 +330,5 @@ namespace StudentTimeManagement.Forms
             this.ResumeLayout(false);
         }
 
-        private static void ConfigureNavigationButton(RoundedButton button)
-        {
-            button.BackColor = Color.FromArgb(31, 41, 55);
-            button.CornerRadius = 8;
-            button.FlatStyle = FlatStyle.Flat;
-            button.Font = new Font("Segoe UI", 10F);
-            button.ForeColor = Color.FromArgb(249, 250, 251);
-            button.Height = 42;
-            button.HoverBackColor = Color.FromArgb(55, 65, 81);
-            button.Margin = new Padding(0, 0, 0, 8);
-            button.PressedBackColor = Color.FromArgb(29, 78, 216);
-            button.UseVisualStyleBackColor = false;
-            button.Width = 202;
-        }
     }
 }
