@@ -149,10 +149,10 @@
             this.tlpMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(24)))), ((int)(((byte)(39)))));
             this.tlpMain.ColumnCount = 1;
             this.tlpMain.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpMain.Controls.Add(this.pnlPageHeader, 0, 1);
-            this.tlpMain.Controls.Add(this.tlpTaskStatistics, 0, 2);
-            this.tlpMain.Controls.Add(this.pnlFilters, 0, 3);
-            this.tlpMain.Controls.Add(this.pnlTasksList, 0, 4);
+            this.tlpMain.Controls.Add(this.pnlPageHeader, 0, 0);
+            this.tlpMain.Controls.Add(this.tlpTaskStatistics, 0, 1);
+            this.tlpMain.Controls.Add(this.pnlFilters, 0, 2);
+            this.tlpMain.Controls.Add(this.pnlTasksList, 0, 3);
             this.tlpMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpMain.Location = new System.Drawing.Point(0, 0);
             this.tlpMain.Name = "tlpMain";
