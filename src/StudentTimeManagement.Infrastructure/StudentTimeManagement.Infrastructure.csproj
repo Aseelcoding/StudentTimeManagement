@@ -30,9 +30,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
-    <Reference Include="System.Core" />    <Reference Include="System.Runtime.Serialization" />
-    <Compile Include="Persistence\Json\JsonUserRepository.cs" />
-    <Compile Include="Storage\Pbkdf2PasswordHasher.cs" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
 
   </ItemGroup>
   <ItemGroup>
