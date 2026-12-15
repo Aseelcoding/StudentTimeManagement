@@ -34,6 +34,9 @@ namespace StudentTimeManagement
         /// </summary>
         public event EventHandler CreateAccountRequested;
 
+        /// <summary>Raised after the authentication layer reports a successful login.</summary>
+        public event EventHandler LoginSucceeded;
+
         public FrmLogin()
         {
             InitializeComponent();
@@ -76,6 +79,11 @@ namespace StudentTimeManagement
             if (success)
             {
                 ClearError();
+                EventHandler handler = LoginSucceeded;
+                if (handler != null)
+                {
+                    handler(this, EventArgs.Empty);
+                }
                 return;
             }
 

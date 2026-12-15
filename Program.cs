@@ -1,22 +1,43 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using System;
 using System.Windows.Forms;
+using StudentTimeManagement.Forms;
 
 namespace StudentTimeManagement
 {
     internal static class Program
     {
-        /// <summary>
-        /// The main entry point for the application.
-        /// </summary>
         [STAThread]
-        static void Main()
+        private static void Main()
         {
             System.Windows.Forms.Application.EnableVisualStyles();
             System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
-            System.Windows.Forms.Application.Run(new FrmLogin());
+
+            FrmLogin login = new FrmLogin();
+
+            // FrmMain is opened only after the authentication layer reports success.
+            // This startup code does not simulate or bypass credential validation.
+            login.LoginSucceeded += delegate
+            {
+                FrmMain main = new FrmMain();
+
+                main.LogoutRequested += delegate
+                {
+                    main.Close();
+                };
+
+                main.FormClosed += delegate
+                {
+                    if (!login.IsDisposed)
+                    {
+                        login.Show();
+                    }
+                };
+
+                login.Hide();
+                main.Show();
+            };
+
+            System.Windows.Forms.Application.Run(login);
         }
     }
 }
