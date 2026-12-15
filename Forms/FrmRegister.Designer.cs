@@ -161,14 +161,14 @@
             this.txtStudentId.Enter += new System.EventHandler(this.InputTextBox_EnterLeave);
             this.txtStudentId.Leave += new System.EventHandler(this.InputTextBox_EnterLeave);
             // 
-            // lblUsername
+            // lblUsernameProfile
             // 
             this.lblUsername.AutoSize = true;
             this.lblUsername.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(41)))), ((int)(((byte)(55)))));
             this.lblUsername.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.lblUsername.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(163)))), ((int)(((byte)(175)))));
             this.lblUsername.Location = new System.Drawing.Point(320, 158);
-            this.lblUsername.Name = "lblUsername";
+            this.lblUsername.Name = "lblUsernameProfile";
             this.lblUsername.Size = new System.Drawing.Size(81, 21);
             this.lblUsername.TabIndex = 5;
             this.lblUsername.Text = "Username";
