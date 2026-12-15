@@ -1,6 +1,10 @@
 using System;
+using System.IO;
 using System.Windows.Forms;
+using StudentTimeManagement.Application.Services;
 using StudentTimeManagement.Forms;
+using StudentTimeManagement.Infrastructure.Persistence.Json;
+using StudentTimeManagement.Infrastructure.Storage;
 
 namespace StudentTimeManagement
 {
@@ -12,27 +16,76 @@ namespace StudentTimeManagement
             System.Windows.Forms.Application.EnableVisualStyles();
             System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
 
+            string dataDirectory = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "StudentTimeManagement");
+            string usersFile = Path.Combine(dataDirectory, "users.json");
+
+            RegistrationManager registrationManager = new RegistrationManager(
+                new JsonUserRepository(usersFile),
+                new Pbkdf2PasswordHasher());
+
             FrmLogin login = new FrmLogin();
 
-            // FrmMain is opened only after the authentication layer reports success.
-            // This startup code does not simulate or bypass credential validation.
-            login.LoginSucceeded += delegate
+            login.CreateAccountRequested += delegate
             {
-                FrmMain main = new FrmMain();
+                FrmRegister register = new FrmRegister();
+                login.Hide();
 
-                main.LogoutRequested += delegate
+                register.RegistrationRequested += delegate(object sender, RegistrationRequestedEventArgs args)
                 {
-                    main.Close();
-                };
-
-                main.FormClosed += delegate
-                {
-                    if (!login.IsDisposed)
+                    try
                     {
-                        login.Show();
+                        registrationManager.Register(
+                            args.StudentId, args.FullName, args.Username, args.Password);
+                        register.CompleteRegistration(true, "Account created successfully.");
+                    }
+                    catch (InvalidOperationException ex)
+                    {
+                        register.CompleteRegistration(false, ex.Message);
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        register.CompleteRegistration(false, ex.Message);
+                    }
+                    catch (IOException)
+                    {
+                        register.CompleteRegistration(false,
+                            "Your account could not be saved. Please check storage access and try again.");
+                    }
+                    catch (Exception)
+                    {
+                        register.CompleteRegistration(false,
+                            "An unexpected error occurred while creating your account.");
                     }
                 };
 
+                register.BackToLoginRequested += delegate
+                {
+                    register.Close();
+                };
+
+                register.RegistrationCompleted += delegate
+                {
+                    register.Close();
+                };
+
+                register.FormClosed += delegate
+                {
+                    if (!login.IsDisposed) login.Show();
+                };
+
+                register.Show();
+            };
+
+            login.LoginSucceeded += delegate
+            {
+                FrmMain main = new FrmMain();
+                main.LogoutRequested += delegate { main.Close(); };
+                main.FormClosed += delegate
+                {
+                    if (!login.IsDisposed) login.Show();
+                };
                 login.Hide();
                 main.Show();
             };
