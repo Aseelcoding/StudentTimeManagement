@@ -165,14 +165,34 @@ namespace StudentTimeManagement.Forms
 
         private void WirePageNavigation(Form page)
         {
+            // Dashboard and task-list navigation.
             WireButton(page, "btnAddTask", delegate { ShowPage("add-edit-task"); });
+            WireButton(page, "btnViewAllTasks", delegate { ShowPage("tasks"); });
             WireButton(page, "btnViewDetails", delegate { ShowPage("task-details"); });
             WireButton(page, "btnViewDetails1", delegate { ShowPage("task-details"); });
             WireButton(page, "btnViewDetails2", delegate { ShowPage("task-details"); });
             WireButton(page, "btnEditTask", delegate { ShowPage("add-edit-task"); });
             WireButton(page, "btnEditTaskFooter", delegate { ShowPage("add-edit-task"); });
+
+            // Return and cancel actions.
             WireButton(page, "btnBackToTasks", delegate { ShowPage("tasks"); });
             WireButton(page, "btnCancel", delegate { ShowPage("tasks"); });
+
+            // Legacy navigation controls on pages that still contain them.
+            WireButton(page, "btnDashboard", delegate { ShowPage("dashboard"); });
+            WireButton(page, "btnTasks", delegate { ShowPage("tasks"); });
+            WireButton(page, "btnCalendar", delegate { ShowPage("calendar"); });
+            WireButton(page, "btnReminders", delegate { ShowPage("reminders"); });
+            WireButton(page, "btnProfile", delegate { ShowPage("profile"); });
+            WireButton(page, "btnSettings", delegate { ShowPage("settings"); });
+            WireButton(page, "btnLogout", delegate
+            {
+                EventHandler handler = LogoutRequested;
+                if (handler != null)
+                    handler(this, EventArgs.Empty);
+                else
+                    Close();
+            });
         }
 
         private static void WireButton(Form page, string name, EventHandler handler)
