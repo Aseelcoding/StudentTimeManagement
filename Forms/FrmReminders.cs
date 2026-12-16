@@ -62,7 +62,8 @@ namespace StudentTimeManagement.Forms
             List<ReminderEntry> all = Entries(); var rows = all.ToList();
             string q = (txtSearch.Text ?? "").Trim(); string s = Convert.ToString(cmbStatusFilter.SelectedItem); string type = Convert.ToString(cmbTypeFilter.SelectedItem);
             if (q.Length > 0) rows = rows.Where(x => x.Task.Title.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0 || x.Reminder.Note.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0).ToList();
-            if (!string.IsNullOrEmpty(s) && s != "All Statuses") rows = rows.Where(x => Status(x.Reminder) == s).ToList();
+            if (s == "Active") rows = rows.Where(x => !x.Reminder.IsTriggered).ToList();
+            else if (s == "Inactive") rows = rows.Where(x => x.Reminder.IsTriggered).ToList();
             if (!string.IsNullOrEmpty(type) && type != "All Types") rows = rows.Where(x => x.Reminder.Type.ToString() == type).ToList();
             dgvReminders.Rows.Clear();
             foreach (var x in rows.OrderBy(x => x.Reminder.ReminderTime)) dgvReminders.Rows.Add(
