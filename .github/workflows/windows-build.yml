@@ -1,0 +1,38 @@
+name: Windows .NET Framework 4.8 validation
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - feature/user-registration
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Rebuild WinForms application
+        run: msbuild StudentTimeManagement.csproj /m /t:Rebuild /p:Configuration=Release /verbosity:minimal
+
+      - name: Run .NET Framework 4.8 tests
+        run: dotnet test tests/StudentTimeManagement.Tests/StudentTimeManagement.Tests.csproj --configuration Release --logger "trx;LogFileName=registration-tests.trx"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registration-test-results
+          path: tests/StudentTimeManagement.Tests/TestResults/*.trx
+          if-no-files-found: ignore
