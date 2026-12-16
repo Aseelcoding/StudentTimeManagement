@@ -72,8 +72,10 @@ namespace StudentTimeManagement
             login.LoginSucceeded += delegate
             {
                 if (currentStudent == null) return;
-                FrmMain main = new FrmMain();
-                main.SetStudentName(currentStudent.FullName);
+                JsonTaskStorage taskStorage = new JsonTaskStorage(Path.Combine(directory, "tasks.json"));
+                TaskManager taskManager = new TaskManager(taskStorage, new DeadlinePriorityCalculator());
+                StudentTaskService studentTasks = new StudentTaskService(currentStudent.StudentId, taskManager);
+                FrmMain main = new FrmMain(currentStudent, studentTasks);
                 main.LogoutRequested += delegate { currentStudent = null; main.Close(); };
                 main.FormClosed += delegate { if (!login.IsDisposed) login.Show(); };
                 login.Hide();

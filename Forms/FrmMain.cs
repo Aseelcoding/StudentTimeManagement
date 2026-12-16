@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
 using StudentTimeManagement.Forms.UI;
+using StudentTimeManagement.Application.Services;
+using StudentTimeManagement.Domain.Entities;
 
 namespace StudentTimeManagement.Forms
 {
@@ -12,11 +14,19 @@ namespace StudentTimeManagement.Forms
             new Dictionary<string, RoundedButton>(StringComparer.OrdinalIgnoreCase);
 
         private Form _currentPage;
+        private readonly StudentAccount _student;
+        private readonly StudentTaskService _taskService;
 
         public event EventHandler LogoutRequested;
 
-        public FrmMain()
+        public FrmMain() : this(null, null)
         {
+        }
+
+        public FrmMain(StudentAccount student, StudentTaskService taskService)
+        {
+            _student = student;
+            _taskService = taskService;
             InitializeComponent();
 
             _navButtons.Add("dashboard", btnDashboard);
@@ -27,6 +37,8 @@ namespace StudentTimeManagement.Forms
 
             WireShellEvents();
             lblDate.Text = DateTime.Now.ToString("dddd, MMMM d, yyyy");
+            if (_student != null)
+                SetStudentName(_student.FullName);
 
             // Avoid creating child forms while the Visual Studio Designer loads this form.
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
@@ -108,15 +120,24 @@ namespace StudentTimeManagement.Forms
                 SetActiveNavigation(key);
         }
 
-        private static Form CreatePage(string key)
+        private Form CreatePage(string key)
         {
             switch (key)
             {
-                case "dashboard": return new FrmDashboard();
+                case "dashboard":
+                    FrmDashboard dashboard = new FrmDashboard();
+                    dashboard.LoadTasks(_taskService == null
+                        ? new List<StudentTimeManagement.Domain.Entities.TaskItem>()
+                        : _taskService.GetAll());
+                    return dashboard;
                 case "tasks": return new FrmTasks();
                 case "calendar": return new FrmCalendar();
                 case "reminders": return new FrmReminders();
-                case "profile": return new FrmProfile();
+                case "profile":
+                    FrmProfile profile = new FrmProfile();
+                    if (_student != null)
+                        profile.LoadStudent(_student);
+                    return profile;
                 case "settings": return new FrmSettings();
                 case "task-details": return new FrmTaskDetails();
                 case "add-edit-task": return new FrmAddEditTask();

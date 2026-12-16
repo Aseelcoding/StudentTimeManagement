@@ -1,4 +1,6 @@
 ﻿using StudentTimeManagement.Forms.UI;
+using StudentTimeManagement.Domain.Entities;
+using StudentTimeManagement.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,10 +27,96 @@ namespace StudentTimeManagement.Forms
         private static readonly Color BorderColor = Color.FromArgb(55, 65, 81);
 
         private bool _isLayingOutLists;
+        private Label _emptyUpcomingLabel;
+        private Label _emptyScheduleLabel;
 
         public FrmDashboard()
         {
             InitializeComponent();
+        }
+
+        public void LoadTasks(IList<TaskItem> tasks)
+        {
+            IList<TaskItem> studentTasks = tasks ?? new List<TaskItem>();
+            DateTime now = DateTime.Now;
+
+            int completed = studentTasks.Count(task => task.Status == TaskStatus.Completed);
+            int overdue = studentTasks.Count(task => task.IsOverdue(now));
+            int pending = studentTasks.Count - completed;
+
+            lblTotalTasksValue.Text = studentTasks.Count.ToString();
+            lblCompletedTasksValue.Text = completed.ToString();
+            lblPendingTasksValue.Text = pending.ToString();
+            lblOverdueTasksValue.Text = overdue.ToString();
+
+            IList<TaskItem> upcoming = studentTasks
+                .Where(task => task.Status != TaskStatus.Completed)
+                .OrderBy(task => task.Deadline.HasValue ? task.Deadline.Value : DateTime.MaxValue)
+                .Take(3)
+                .ToList();
+
+            Panel[] taskPanels = { pnlTask1, pnlTask2, pnlTask3 };
+            Label[] titles = { lblTask1Title, lblTask2Title, lblTask3Title };
+            Label[] priorities = { lblTask1Priority, lblTask2Priority, lblTask3Priority };
+            Label[] metadata = { lblTask1Meta, lblTask2Meta, lblTask3Meta };
+
+            for (int i = 0; i < taskPanels.Length; i++)
+            {
+                bool hasTask = i < upcoming.Count;
+                taskPanels[i].Visible = hasTask;
+                if (!hasTask)
+                    continue;
+
+                TaskItem task = upcoming[i];
+                titles[i].Text = task.Title;
+                priorities[i].Text = task.ManualPriority.ToString();
+                string due = task.Deadline.HasValue
+                    ? task.Deadline.Value.ToString("MMM d, yyyy h:mm tt")
+                    : "No deadline";
+                if (task.IsOverdue(now))
+                    due = "Overdue • " + due;
+
+                metadata[i].Text = task.Category + " • " + due;
+            }
+
+            lblUpcomingTasksTitle.Text = "Upcoming Tasks (" + upcoming.Count + ")";
+            SetEmptyState(flpUpcomingTasks, ref _emptyUpcomingLabel,
+                upcoming.Count == 0 ? "No tasks yet. Add a task to get started." : null);
+
+            // The current domain model has no separate daily timetable. Do not
+            // display fabricated schedule entries from the Designer.
+            pnlSchedule1.Visible = false;
+            pnlSchedule2.Visible = false;
+            pnlSchedule3.Visible = false;
+            SetEmptyState(flpTodaySchedule, ref _emptyScheduleLabel,
+                "No scheduled activities available.");
+        }
+
+        private static void SetEmptyState(FlowLayoutPanel panel, ref Label emptyLabel, string message)
+        {
+            if (emptyLabel != null)
+            {
+                panel.Controls.Remove(emptyLabel);
+                emptyLabel.Dispose();
+                emptyLabel = null;
+            }
+
+            if (message == null)
+                return;
+
+            emptyLabel = new Label
+            {
+                AutoSize = false,
+                Width = Math.Max(160, panel.ClientSize.Width - panel.Padding.Horizontal - 8),
+                Height = 54,
+                Margin = new Padding(4, 8, 4, 4),
+                ForeColor = Color.FromArgb(156, 163, 175),
+                BackColor = Color.FromArgb(31, 41, 55),
+                Font = new Font("Segoe UI", 9F),
+                Text = message,
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+            panel.Controls.Add(emptyLabel);
         }
 
         // ---------------------------------------------------------------------

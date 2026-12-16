@@ -1,4 +1,5 @@
 ﻿using StudentTimeManagement.Forms.UI;
+using StudentTimeManagement.Domain.Entities;
 
 using System;
 using System.Drawing;
@@ -9,8 +10,7 @@ namespace StudentTimeManagement.Forms
 {
     /// <summary>
     /// Profile screen of the Student Time Management System.
-    /// Presentation only: renders the mock user profile and keeps the layout responsive.
-    /// No profile updates, no password changes, no event wiring for buttons, no data loading.
+    /// Displays the authenticated student account while keeping the layout responsive.
     /// </summary>
     public partial class FrmProfile : Form
     {
@@ -21,6 +21,32 @@ namespace StudentTimeManagement.Forms
         public FrmProfile()
         {
             InitializeComponent();
+        }
+
+        public void LoadStudent(StudentAccount student)
+        {
+            if (student == null)
+                throw new ArgumentNullException("student");
+
+            lblFullName.Text = student.FullName;
+            lblUsernameProfile.Text = "Username: " + student.Username;
+            lblStudentId.Text = "Student ID: " + student.StudentId;
+            txtFullName.Text = student.FullName;
+            txtUsername.Text = student.Username;
+            txtStudentId.Text = student.StudentId;
+
+            string[] nameParts = student.FullName.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            string initials = nameParts.Length == 0
+                ? "?"
+                : nameParts[0].Substring(0, 1).ToUpperInvariant();
+            if (nameParts.Length > 1)
+                initials += nameParts[nameParts.Length - 1].Substring(0, 1).ToUpperInvariant();
+            lblAvatarInitials.Text = initials;
+
+            lblAccountStatus.Text = "Active";
+            lblAccountStatusInfo.Text = "Active";
+            // StudentAccount currently does not persist a registration timestamp.
+            lblAccountCreated.Text = "Not recorded";
         }
 
         // ---------------------------------------------------------------------
