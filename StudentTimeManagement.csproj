@@ -173,6 +173,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="src\StudentTimeManagement.Domain\StudentTimeManagement.Domain.csproj">
+      <Project>{A1B2C3D4-1111-4A11-8111-111111111111}</Project>
+      <Name>StudentTimeManagement.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="src\StudentTimeManagement.Application\StudentTimeManagement.Application.csproj">
       <Project>{A1B2C3D4-2222-4A22-8222-222222222222}</Project>
       <Name>StudentTimeManagement.Application</Name>
