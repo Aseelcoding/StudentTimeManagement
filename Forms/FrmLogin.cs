@@ -361,7 +361,7 @@ namespace StudentTimeManagement
 
         private void btnLogin_Click_1(object sender, EventArgs e)
         {
-            MessageBox.Show("Login button clicked. This is a placeholder for the login logic.", "Login", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AttemptLogin();
         }
     }
 

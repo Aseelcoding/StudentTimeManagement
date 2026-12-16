@@ -1,8 +1,8 @@
 using System;
 using StudentTimeManagement.Application.Services;
+using StudentTimeManagement.Tests.Common;
 using StudentTimeManagement.Domain.Entities;
 using StudentTimeManagement.Domain.Enums;
-using StudentTimeManagement.Tests.Common;
 using Xunit;
 
 namespace StudentTimeManagement.Tests.Application
