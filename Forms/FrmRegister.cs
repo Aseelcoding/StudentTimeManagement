@@ -1,42 +1,25 @@
-﻿using StudentTimeManagement.Forms.UI;
+using StudentTimeManagement.Forms.UI;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace StudentTimeManagement.Forms
 {
     /// <summary>
-    /// Registration screen of the Student Time and Priority Management System.
-    /// Contains presentation logic only. The registration itself is delegated to the
-    /// application layer through <see cref="RegistrationRequested"/>.
+    /// Registration screen. Account creation is delegated to the application layer.
     /// </summary>
     public partial class FrmRegister : Form
     {
         private const int CardCornerRadius = 14;
-
         private static readonly Color CardBorderColor = Color.FromArgb(55, 65, 81);
         private static readonly Color InputBorderColor = Color.FromArgb(55, 65, 81);
         private static readonly Color FocusBorderColor = Color.FromArgb(37, 99, 235);
-
         private bool _isBusy;
 
-        /// <summary>
-        /// Raised when the user submitted a form that passed local UI validation.
-        /// The application layer registers the student and calls <see cref="CompleteRegistration"/>.
-        /// </summary>
         public event EventHandler<RegistrationRequestedEventArgs> RegistrationRequested;
-
-        /// <summary>
-        /// Raised when the user asks to return to the login screen (FrmLogin).
-        /// </summary>
         public event EventHandler BackToLoginRequested;
+        public event EventHandler RegistrationCompleted;
 
         public FrmRegister()
         {
@@ -44,20 +27,10 @@ namespace StudentTimeManagement.Forms
             InitializeUi();
         }
 
-        // ---------------------------------------------------------------------
-        //  Public integration surface for the application layer
-        // ---------------------------------------------------------------------
-
-        /// <summary>
-        /// Puts the screen in (or out of) the "registration in progress" state.
-        /// While busy the inputs and the Register button are disabled.
-        /// </summary>
         public void SetBusy(bool isBusy)
         {
             _isBusy = isBusy;
-
             btnRegister.Enabled = !isBusy;
-
             txtStudentId.Enabled = !isBusy;
             txtFullName.Enabled = !isBusy;
             txtUsername.Enabled = !isBusy;
@@ -65,35 +38,32 @@ namespace StudentTimeManagement.Forms
             txtConfirmPassword.Enabled = !isBusy;
             chkShowPassword.Enabled = !isBusy;
             lnkBackToLogin.Enabled = !isBusy;
-
             UseWaitCursor = isBusy;
         }
 
-        /// <summary>
-        /// Called by the application layer when the registration attempt has finished.
-        /// </summary>
-        /// <param name="success">True when the account was created.</param>
-        /// <param name="message">Feedback shown to the user.</param>
         public void CompleteRegistration(bool success, string message)
         {
             SetBusy(false);
 
-            if (success)
+            if (!success)
             {
-                ClearError();
-                ShowSuccess(string.IsNullOrWhiteSpace(message)
-                    ? "Registration completed."
+                ClearSuccess();
+                ShowError(string.IsNullOrWhiteSpace(message)
+                    ? "Registration failed. Please try again."
                     : message);
                 return;
             }
 
-            ClearSuccess();
-            ShowError(string.IsNullOrWhiteSpace(message)
-                ? "Registration failed. Please try again."
+            ClearError();
+            ShowSuccess(string.IsNullOrWhiteSpace(message)
+                ? "Registration completed. Returning to login..."
                 : message);
+
+            EventHandler handler = RegistrationCompleted;
+            if (handler != null)
+                handler(this, EventArgs.Empty);
         }
 
-        /// <summary>Displays an error message inside the card.</summary>
         public void ShowError(string message)
         {
             lblSuccess.Visible = false;
@@ -101,14 +71,12 @@ namespace StudentTimeManagement.Forms
             lblError.Visible = lblError.Text.Length > 0;
         }
 
-        /// <summary>Hides the error message.</summary>
         public void ClearError()
         {
             lblError.Text = string.Empty;
             lblError.Visible = false;
         }
 
-        /// <summary>Displays a success message inside the card.</summary>
         public void ShowSuccess(string message)
         {
             lblError.Visible = false;
@@ -116,152 +84,73 @@ namespace StudentTimeManagement.Forms
             lblSuccess.Visible = lblSuccess.Text.Length > 0;
         }
 
-        /// <summary>Hides the success message.</summary>
         public void ClearSuccess()
         {
             lblSuccess.Text = string.Empty;
             lblSuccess.Visible = false;
         }
 
-        // ---------------------------------------------------------------------
-        //  Initialisation
-        // ---------------------------------------------------------------------
-
         private void InitializeUi()
         {
             ApplyCardShape();
             CenterCard();
-
             CenterInputText(txtStudentId);
             CenterInputText(txtUsername);
             CenterInputText(txtFullName);
             CenterInputText(txtPassword);
             CenterInputText(txtConfirmPassword);
-
-            ClearFeedback();
-        }
-
-        private void ClearFeedback()
-        {
             ClearError();
             ClearSuccess();
         }
 
-        // ---------------------------------------------------------------------
-        //  Layout helpers
-        // ---------------------------------------------------------------------
-
         private void ApplyCardShape()
         {
-            if (pnlCard.Width <= 0 || pnlCard.Height <= 0)
-            {
-                return;
-            }
-
+            if (pnlCard.Width <= 0 || pnlCard.Height <= 0) return;
             Rectangle bounds = new Rectangle(0, 0, pnlCard.Width, pnlCard.Height);
-
             using (GraphicsPath path = UiDrawing.RoundedRectangle(bounds, CardCornerRadius))
             {
                 Region previous = pnlCard.Region;
                 pnlCard.Region = new Region(path);
-
-                if (previous != null)
-                {
-                    previous.Dispose();
-                }
+                if (previous != null) previous.Dispose();
             }
         }
 
         private void CenterCard()
         {
-            if (pnlCard == null)
-            {
-                return;
-            }
-
-            int x = (ClientSize.Width - pnlCard.Width) / 2;
-            int y = (ClientSize.Height - pnlCard.Height) / 2;
-
-            if (x < 0)
-            {
-                x = 0;
-            }
-
-            if (y < 0)
-            {
-                y = 0;
-            }
-
+            if (pnlCard == null) return;
+            int x = Math.Max(0, (ClientSize.Width - pnlCard.Width) / 2);
+            int y = Math.Max(0, (ClientSize.Height - pnlCard.Height) / 2);
             pnlCard.Location = new Point(x, y);
         }
 
-        /// <summary>
-        /// Vertically centres a single line text box inside its container panel.
-        /// </summary>
         private static void CenterInputText(TextBox textBox)
         {
-            if (textBox == null || textBox.Parent == null)
-            {
-                return;
-            }
-
-            int y = (textBox.Parent.ClientSize.Height - textBox.PreferredHeight) / 2;
-
-            if (y < 0)
-            {
-                y = 0;
-            }
-
+            if (textBox == null || textBox.Parent == null) return;
+            int y = Math.Max(0, (textBox.Parent.ClientSize.Height - textBox.PreferredHeight) / 2);
             textBox.Location = new Point(textBox.Left, y);
         }
-
-        // ---------------------------------------------------------------------
-        //  Painting
-        // ---------------------------------------------------------------------
 
         private void pnlCard_Paint(object sender, PaintEventArgs e)
         {
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-
             Rectangle bounds = new Rectangle(1, 1, pnlCard.Width - 3, pnlCard.Height - 3);
-
-            if (bounds.Width <= 0 || bounds.Height <= 0)
-            {
-                return;
-            }
+            if (bounds.Width <= 0 || bounds.Height <= 0) return;
 
             using (GraphicsPath path = UiDrawing.RoundedRectangle(bounds, CardCornerRadius - 1))
             using (Pen pen = new Pen(CardBorderColor))
-            {
                 e.Graphics.DrawPath(pen, path);
-            }
         }
 
         private void InputContainer_Paint(object sender, PaintEventArgs e)
         {
             Panel panel = sender as Panel;
+            if (panel == null) return;
 
-            if (panel == null)
-            {
-                return;
-            }
-
-            Color borderColor = panel.ContainsFocus ? FocusBorderColor : InputBorderColor;
-
-            using (Pen pen = new Pen(borderColor))
-            {
+            using (Pen pen = new Pen(panel.ContainsFocus ? FocusBorderColor : InputBorderColor))
                 e.Graphics.DrawRectangle(pen, 0, 0, panel.Width - 1, panel.Height - 1);
-            }
         }
 
-        // ---------------------------------------------------------------------
-        //  Event handlers
-        // ---------------------------------------------------------------------
-
-        private void FrmRegister_Resize(object sender, EventArgs e)
-        {
-            CenterCard();
-        }
+        private void FrmRegister_Resize(object sender, EventArgs e) { CenterCard(); }
 
         private void FrmRegister_Shown(object sender, EventArgs e)
         {
@@ -274,70 +163,41 @@ namespace StudentTimeManagement.Forms
             txtStudentId.Focus();
         }
 
-        private void pnlCard_SizeChanged(object sender, EventArgs e)
-        {
-            ApplyCardShape();
-        }
+        private void pnlCard_SizeChanged(object sender, EventArgs e) { ApplyCardShape(); }
 
         private void InputTextBox_EnterLeave(object sender, EventArgs e)
         {
             Control control = sender as Control;
-
-            if (control != null && control.Parent != null)
-            {
-                control.Parent.Invalidate();
-            }
+            if (control != null && control.Parent != null) control.Parent.Invalidate();
         }
 
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
-            bool showPassword = chkShowPassword.Checked;
-
-            SetPasswordVisibility(txtPassword, showPassword);
-            SetPasswordVisibility(txtConfirmPassword, showPassword);
+            SetPasswordVisibility(txtPassword, chkShowPassword.Checked);
+            SetPasswordVisibility(txtConfirmPassword, chkShowPassword.Checked);
         }
 
         private static void SetPasswordVisibility(TextBox textBox, bool showPassword)
         {
-            if (textBox == null)
-            {
-                return;
-            }
-
+            if (textBox == null) return;
             int selectionStart = textBox.SelectionStart;
             int selectionLength = textBox.SelectionLength;
-
             textBox.UseSystemPasswordChar = !showPassword;
-
             textBox.SelectionStart = selectionStart;
             textBox.SelectionLength = selectionLength;
         }
 
-        private void btnRegister_Click(object sender, EventArgs e)
-        {
-            AttemptRegistration();
-        }
+        private void btnRegister_Click(object sender, EventArgs e) { AttemptRegistration(); }
 
         private void lnkBackToLogin_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             EventHandler handler = BackToLoginRequested;
-
-            if (handler != null)
-            {
-                handler(this, EventArgs.Empty);
-            }
+            if (handler != null) handler(this, EventArgs.Empty);
         }
-
-        // ---------------------------------------------------------------------
-        //  Registration flow (UI validation only)
-        // ---------------------------------------------------------------------
 
         private void AttemptRegistration()
         {
-            if (_isBusy)
-            {
-                return;
-            }
+            if (_isBusy) return;
 
             string studentId = txtStudentId.Text.Trim();
             string fullName = txtFullName.Text.Trim();
@@ -345,7 +205,8 @@ namespace StudentTimeManagement.Forms
             string password = txtPassword.Text;
             string confirmPassword = txtConfirmPassword.Text;
 
-            ClearFeedback();
+            ClearError();
+            ClearSuccess();
 
             if (studentId.Length == 0)
             {
@@ -353,35 +214,30 @@ namespace StudentTimeManagement.Forms
                 txtStudentId.Focus();
                 return;
             }
-
             if (fullName.Length == 0)
             {
                 ShowError("Please enter the full name.");
                 txtFullName.Focus();
                 return;
             }
-
             if (username.Length == 0)
             {
                 ShowError("Please enter the username.");
                 txtUsername.Focus();
                 return;
             }
-
-            if (password.Length == 0)
+            if (password.Length < 8)
             {
-                ShowError("Please enter the password.");
+                ShowError("Password must contain at least 8 characters.");
                 txtPassword.Focus();
                 return;
             }
-
             if (confirmPassword.Length == 0)
             {
                 ShowError("Please confirm the password.");
                 txtConfirmPassword.Focus();
                 return;
             }
-
             if (!string.Equals(password, confirmPassword, StringComparison.Ordinal))
             {
                 ShowError("The passwords do not match.");
@@ -391,17 +247,9 @@ namespace StudentTimeManagement.Forms
             }
 
             EventHandler<RegistrationRequestedEventArgs> handler = RegistrationRequested;
-
             if (handler == null)
             {
-                // -----------------------------------------------------------------
-                // INTEGRATION POINT
-                // No registration service is connected to this screen yet.
-                // Subscribe to RegistrationRequested from the application layer and
-                // call CompleteRegistration(...) when the attempt finishes.
-                // No account is created and no success is simulated here.
-                // -----------------------------------------------------------------
-                ShowError("Registration is not available yet. The application service has not been connected.");
+                ShowError("Registration is currently unavailable.");
                 return;
             }
 
@@ -410,10 +258,7 @@ namespace StudentTimeManagement.Forms
         }
     }
 
-    /// <summary>
-    /// Event data passed to the application layer when the user submits the registration form.
-    /// </summary>
-    public class RegistrationRequestedEventArgs : EventArgs
+    public sealed class RegistrationRequestedEventArgs : EventArgs
     {
         public RegistrationRequestedEventArgs(string studentId, string fullName, string username, string password)
         {
@@ -423,16 +268,9 @@ namespace StudentTimeManagement.Forms
             Password = password;
         }
 
-        /// <summary>Gets the trimmed student ID entered by the user.</summary>
         public string StudentId { get; private set; }
-
-        /// <summary>Gets the trimmed full name entered by the user.</summary>
         public string FullName { get; private set; }
-
-        /// <summary>Gets the trimmed username entered by the user.</summary>
         public string Username { get; private set; }
-
-        /// <summary>Gets the password entered by the user.</summary>
         public string Password { get; private set; }
     }
 }

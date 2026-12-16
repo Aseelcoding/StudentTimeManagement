@@ -30,6 +30,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Interfaces\IStorage.cs" />
+    <Compile Include="Interfaces\IUserRepository.cs" />
+    <Compile Include="Services\RegistrationManager.cs" />
+
     <Compile Include="Services\DeadlinePriorityCalculator.cs" />
     <Compile Include="Services\ReminderManager.cs" />
     <Compile Include="Services\TaskManager.cs" />

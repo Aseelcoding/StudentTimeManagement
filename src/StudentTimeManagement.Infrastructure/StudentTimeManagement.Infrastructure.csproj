@@ -31,6 +31,13 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml" />
+
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Persistence\Json\JsonUserRepository.cs" />
+    <Compile Include="Storage\Pbkdf2PasswordHasher.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\StudentTimeManagement.Domain\StudentTimeManagement.Domain.csproj">
