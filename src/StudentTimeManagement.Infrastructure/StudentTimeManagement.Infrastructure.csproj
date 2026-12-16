@@ -2,52 +2,26 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A1B2C3D4-3333-4A33-8333-333333333333}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <RootNamespace>StudentTimeManagement.Infrastructure</RootNamespace>
-    <AssemblyName>StudentTimeManagement.Infrastructure</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <LangVersion>7.3</LangVersion>
-    <FileAlignment>512</FileAlignment>
-    <Deterministic>true</Deterministic>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration><Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-3333-4A33-8333-333333333333}</ProjectGuid><OutputType>Library</OutputType>
+    <RootNamespace>StudentTimeManagement.Infrastructure</RootNamespace><AssemblyName>StudentTimeManagement.Infrastructure</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion><LangVersion>7.3</LangVersion><FileAlignment>512</FileAlignment><Deterministic>true</Deterministic>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <WarningLevel>4</WarningLevel>
+    <DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><Optimize>false</Optimize><OutputPath>bin\Debug\</OutputPath><DefineConstants>DEBUG;TRACE</DefineConstants><WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <WarningLevel>4</WarningLevel>
+    <DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\Release\</OutputPath><DefineConstants>TRACE</DefineConstants><WarningLevel>4</WarningLevel>
   </PropertyGroup>
-  <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Xml" />
-
-  </ItemGroup>
+  <ItemGroup><Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Runtime.Serialization" /><Reference Include="System.Xml" /></ItemGroup>
   <ItemGroup>
     <Compile Include="Persistence\Json\JsonUserRepository.cs" />
+    <Compile Include="Persistence\Json\JsonTaskStorage.cs" />
     <Compile Include="Storage\Pbkdf2PasswordHasher.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\StudentTimeManagement.Domain\StudentTimeManagement.Domain.csproj">
-      <Project>{A1B2C3D4-1111-4A11-8111-111111111111}</Project>
-      <Name>StudentTimeManagement.Domain</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\StudentTimeManagement.Application\StudentTimeManagement.Application.csproj">
-      <Project>{A1B2C3D4-2222-4A22-8222-222222222222}</Project>
-      <Name>StudentTimeManagement.Application</Name>
-    </ProjectReference>
+    <ProjectReference Include="..\StudentTimeManagement.Domain\StudentTimeManagement.Domain.csproj"><Project>{A1B2C3D4-1111-4A11-8111-111111111111}</Project><Name>StudentTimeManagement.Domain</Name></ProjectReference>
+    <ProjectReference Include="..\StudentTimeManagement.Application\StudentTimeManagement.Application.csproj"><Project>{A1B2C3D4-2222-4A22-8222-222222222222}</Project><Name>StudentTimeManagement.Application</Name></ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

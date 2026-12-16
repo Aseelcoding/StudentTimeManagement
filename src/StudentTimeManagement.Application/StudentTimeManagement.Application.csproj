@@ -14,37 +14,25 @@
     <Deterministic>true</Deterministic>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <WarningLevel>4</WarningLevel>
+    <DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><Optimize>false</Optimize><OutputPath>bin\Debug\</OutputPath><DefineConstants>DEBUG;TRACE</DefineConstants><WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <WarningLevel>4</WarningLevel>
+    <DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\Release\</OutputPath><DefineConstants>TRACE</DefineConstants><WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Interfaces\IStorage.cs" />
     <Compile Include="Interfaces\IUserRepository.cs" />
     <Compile Include="Services\RegistrationManager.cs" />
-
+    <Compile Include="Services\AuthenticationManager.cs" />
     <Compile Include="Services\DeadlinePriorityCalculator.cs" />
     <Compile Include="Services\ReminderManager.cs" />
     <Compile Include="Services\TaskManager.cs" />
+    <Compile Include="Services\StudentTaskService.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-  </ItemGroup>
+  <ItemGroup><Reference Include="System" /><Reference Include="System.Core" /></ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\StudentTimeManagement.Domain\StudentTimeManagement.Domain.csproj">
-      <Project>{A1B2C3D4-1111-4A11-8111-111111111111}</Project>
-      <Name>StudentTimeManagement.Domain</Name>
+      <Project>{A1B2C3D4-1111-4A11-8111-111111111111}</Project><Name>StudentTimeManagement.Domain</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
