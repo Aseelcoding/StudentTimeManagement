@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Windows.Forms;
 using StudentTimeManagement.Application.Services;
+using StudentTimeManagement.Domain.Entities;
 using StudentTimeManagement.Forms;
 using StudentTimeManagement.Infrastructure.Persistence.Json;
 using StudentTimeManagement.Infrastructure.Storage;
@@ -16,76 +17,65 @@ namespace StudentTimeManagement
             System.Windows.Forms.Application.EnableVisualStyles();
             System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
 
-            string dataDirectory = Path.Combine(
+            string directory = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "StudentTimeManagement");
-            string usersFile = Path.Combine(dataDirectory, "users.json");
+            Directory.CreateDirectory(directory);
 
-            RegistrationManager registrationManager = new RegistrationManager(
-                new JsonUserRepository(usersFile),
-                new Pbkdf2PasswordHasher());
+            JsonUserRepository users = new JsonUserRepository(Path.Combine(directory, "users.json"));
+            Pbkdf2PasswordHasher hasher = new Pbkdf2PasswordHasher();
+            RegistrationManager registration = new RegistrationManager(users, hasher);
+            AuthenticationManager authentication = new AuthenticationManager(users, hasher);
+            StudentAccount currentStudent = null;
 
             FrmLogin login = new FrmLogin();
+            login.LoginRequested += delegate(object sender, LoginRequestedEventArgs args)
+            {
+                try
+                {
+                    currentStudent = authentication.Authenticate(args.Username, args.Password);
+                    login.CompleteLogin(currentStudent != null,
+                        currentStudent == null ? "Incorrect username or password." : null);
+                }
+                catch (IOException)
+                {
+                    login.CompleteLogin(false, "Unable to access account storage.");
+                }
+                catch (Exception)
+                {
+                    login.CompleteLogin(false, "An unexpected error occurred while signing in.");
+                }
+            };
 
             login.CreateAccountRequested += delegate
             {
                 FrmRegister register = new FrmRegister();
                 login.Hide();
-
                 register.RegistrationRequested += delegate(object sender, RegistrationRequestedEventArgs args)
                 {
                     try
                     {
-                        registrationManager.Register(
-                            args.StudentId, args.FullName, args.Username, args.Password);
-                        register.CompleteRegistration(true, "Account created successfully.");
+                        registration.Register(args.StudentId, args.FullName, args.Username, args.Password);
+                        register.CompleteRegistration(true, "Account created successfully. You can now sign in.");
                     }
-                    catch (InvalidOperationException ex)
-                    {
-                        register.CompleteRegistration(false, ex.Message);
-                    }
-                    catch (ArgumentException ex)
-                    {
-                        register.CompleteRegistration(false, ex.Message);
-                    }
-                    catch (IOException)
-                    {
-                        register.CompleteRegistration(false,
-                            "Your account could not be saved. Please check storage access and try again.");
-                    }
-                    catch (Exception)
-                    {
-                        register.CompleteRegistration(false,
-                            "An unexpected error occurred while creating your account.");
-                    }
+                    catch (InvalidOperationException ex) { register.CompleteRegistration(false, ex.Message); }
+                    catch (ArgumentException ex) { register.CompleteRegistration(false, ex.Message); }
+                    catch (IOException) { register.CompleteRegistration(false, "Unable to save the account."); }
+                    catch (Exception) { register.CompleteRegistration(false, "An unexpected error occurred."); }
                 };
-
-                register.BackToLoginRequested += delegate
-                {
-                    register.Close();
-                };
-
-                register.RegistrationCompleted += delegate
-                {
-                    register.Close();
-                };
-
-                register.FormClosed += delegate
-                {
-                    if (!login.IsDisposed) login.Show();
-                };
-
+                register.BackToLoginRequested += delegate { register.Close(); };
+                register.RegistrationCompleted += delegate { register.Close(); };
+                register.FormClosed += delegate { if (!login.IsDisposed) login.Show(); };
                 register.Show();
             };
 
             login.LoginSucceeded += delegate
             {
+                if (currentStudent == null) return;
                 FrmMain main = new FrmMain();
-                main.LogoutRequested += delegate { main.Close(); };
-                main.FormClosed += delegate
-                {
-                    if (!login.IsDisposed) login.Show();
-                };
+                main.SetStudentName(currentStudent.FullName);
+                main.LogoutRequested += delegate { currentStudent = null; main.Close(); };
+                main.FormClosed += delegate { if (!login.IsDisposed) login.Show(); };
                 login.Hide();
                 main.Show();
             };
