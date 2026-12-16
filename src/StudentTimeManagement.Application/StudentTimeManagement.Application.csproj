@@ -27,6 +27,7 @@
     <Compile Include="Services\DeadlinePriorityCalculator.cs" />
     <Compile Include="Services\ReminderManager.cs" />
     <Compile Include="Services\TaskManager.cs" />
+    <Compile Include="Services\StudentTaskService.cs" />
   </ItemGroup>
   <ItemGroup><Reference Include="System" /><Reference Include="System.Core" /></ItemGroup>
   <ItemGroup>
