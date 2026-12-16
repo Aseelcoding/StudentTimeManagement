@@ -347,7 +347,7 @@
             this.lblAllTasksValue.Name = "lblAllTasksValue";
             this.lblAllTasksValue.Size = new System.Drawing.Size(234, 42);
             this.lblAllTasksValue.TabIndex = 1;
-            this.lblAllTasksValue.Text = "24";
+            this.lblAllTasksValue.Text = "0";
             this.lblAllTasksValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblAllTasksTitle
@@ -422,7 +422,7 @@
             this.lblPendingTasksValue.Name = "lblPendingTasksValue";
             this.lblPendingTasksValue.Size = new System.Drawing.Size(234, 42);
             this.lblPendingTasksValue.TabIndex = 1;
-            this.lblPendingTasksValue.Text = "8";
+            this.lblPendingTasksValue.Text = "0";
             this.lblPendingTasksValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblPendingTasksTitle
@@ -497,7 +497,7 @@
             this.lblInProgressTasksValue.Name = "lblInProgressTasksValue";
             this.lblInProgressTasksValue.Size = new System.Drawing.Size(234, 42);
             this.lblInProgressTasksValue.TabIndex = 1;
-            this.lblInProgressTasksValue.Text = "4";
+            this.lblInProgressTasksValue.Text = "0";
             this.lblInProgressTasksValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblInProgressTasksTitle
@@ -572,7 +572,7 @@
             this.lblCompletedTasksValue.Name = "lblCompletedTasksValue";
             this.lblCompletedTasksValue.Size = new System.Drawing.Size(246, 42);
             this.lblCompletedTasksValue.TabIndex = 1;
-            this.lblCompletedTasksValue.Text = "12";
+            this.lblCompletedTasksValue.Text = "0";
             this.lblCompletedTasksValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblCompletedTasksTitle
@@ -952,7 +952,7 @@
             this.lblTaskCount.Name = "lblTaskCount";
             this.lblTaskCount.Size = new System.Drawing.Size(140, 32);
             this.lblTaskCount.TabIndex = 1;
-            this.lblTaskCount.Text = "24 tasks";
+            this.lblTaskCount.Text = "0 tasks";
             this.lblTaskCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // pnlTaskActions

@@ -130,7 +130,7 @@ namespace StudentTimeManagement.Forms
                         ? new List<StudentTimeManagement.Domain.Entities.TaskItem>()
                         : _taskService.GetAll());
                     return dashboard;
-                case "tasks": return new FrmTasks();
+                case "tasks": return new FrmTasks(_taskService);
                 case "calendar": return new FrmCalendar();
                 case "reminders": return new FrmReminders();
                 case "profile":

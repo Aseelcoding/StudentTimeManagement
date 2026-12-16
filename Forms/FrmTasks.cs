@@ -1,4 +1,7 @@
 ﻿using StudentTimeManagement.Forms.UI;
+using StudentTimeManagement.Application.Services;
+using StudentTimeManagement.Domain.Entities;
+using StudentTimeManagement.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,8 +18,7 @@ namespace StudentTimeManagement.Forms
 {
     /// <summary>
     /// Tasks screen of the Student Time Management System.
-    /// Presentation only: it renders mock data and keeps the layout responsive.
-    /// No authentication, navigation, filtering, sorting, or task management logic lives here.
+    /// Displays and filters tasks belonging to the authenticated student.
     /// </summary>
     public partial class FrmTasks : Form
     {
@@ -32,9 +34,132 @@ namespace StudentTimeManagement.Forms
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, string lParam);
 
-        public FrmTasks()
+        private readonly StudentTaskService _taskService;
+        private IList<TaskItem> _tasks = new List<TaskItem>();
+
+        public FrmTasks() : this(null)
         {
+        }
+
+        public FrmTasks(StudentTaskService taskService)
+        {
+            _taskService = taskService;
             InitializeComponent();
+
+            cmbCategoryFilter.SelectedIndex = 0;
+            cmbStatusFilter.SelectedIndex = 0;
+            cmbPriorityFilter.SelectedIndex = 0;
+
+            txtSearch.TextChanged += delegate { ApplyFilters(); };
+            cmbCategoryFilter.SelectedIndexChanged += delegate { ApplyFilters(); };
+            cmbStatusFilter.SelectedIndexChanged += delegate { ApplyFilters(); };
+            cmbPriorityFilter.SelectedIndexChanged += delegate { ApplyFilters(); };
+            btnClearFilters.Click += delegate { ClearFilters(); };
+            btnDeleteTask.Click += delegate { DeleteSelectedTask(); };
+            dgvTasks.SelectionChanged += delegate { UpdateActionButtons(); };
+
+            LoadStudentTasks();
+        }
+
+        public void LoadStudentTasks()
+        {
+            _tasks = _taskService == null
+                ? new List<TaskItem>()
+                : _taskService.GetAll();
+
+            lblAllTasksValue.Text = _tasks.Count.ToString();
+            lblPendingTasksValue.Text = _tasks.Count(t => t.Status == TaskStatus.Pending).ToString();
+            lblInProgressTasksValue.Text = _tasks.Count(t => t.Status == TaskStatus.InProgress).ToString();
+            lblCompletedTasksValue.Text = _tasks.Count(t => t.Status == TaskStatus.Completed).ToString();
+
+            ApplyFilters();
+        }
+
+        private void ApplyFilters()
+        {
+            if (dgvTasks == null) return;
+
+            string search = (txtSearch.Text ?? string.Empty).Trim();
+            string category = Convert.ToString(cmbCategoryFilter.SelectedItem);
+            string status = Convert.ToString(cmbStatusFilter.SelectedItem);
+            string priority = Convert.ToString(cmbPriorityFilter.SelectedItem);
+
+            IEnumerable<TaskItem> filtered = _tasks;
+
+            if (search.Length > 0)
+                filtered = filtered.Where(t => t.Title.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
+
+            if (!string.IsNullOrEmpty(category) && category != "All Categories")
+                filtered = filtered.Where(t => string.Equals(t.Category.ToString(), category, StringComparison.OrdinalIgnoreCase));
+
+            if (!string.IsNullOrEmpty(status) && status != "All Statuses")
+                filtered = filtered.Where(t => string.Equals(t.Status.ToString(), status.Replace(" ", string.Empty), StringComparison.OrdinalIgnoreCase));
+
+            if (!string.IsNullOrEmpty(priority) && priority != "All Priorities")
+                filtered = filtered.Where(t => string.Equals(t.ManualPriority.ToString(), priority, StringComparison.OrdinalIgnoreCase));
+
+            List<TaskItem> visible = filtered
+                .OrderBy(t => t.Deadline.HasValue ? t.Deadline.Value : DateTime.MaxValue)
+                .ToList();
+
+            dgvTasks.Rows.Clear();
+            foreach (TaskItem task in visible)
+            {
+                int row = dgvTasks.Rows.Add(
+                    task.Title,
+                    task.Category.ToString(),
+                    task.Deadline.HasValue ? task.Deadline.Value.ToString("MMM d, yyyy h:mm tt") : "No deadline",
+                    task.ManualPriority.ToString(),
+                    task.Status == TaskStatus.InProgress ? "In Progress" : task.Status.ToString());
+                dgvTasks.Rows[row].Tag = task.TaskId;
+            }
+
+            lblTaskCount.Text = visible.Count + (visible.Count == 1 ? " task" : " tasks");
+            lblTasksListTitle.Text = search.Length == 0 &&
+                (string.IsNullOrEmpty(category) || category == "All Categories") &&
+                (string.IsNullOrEmpty(status) || status == "All Statuses") &&
+                (string.IsNullOrEmpty(priority) || priority == "All Priorities")
+                    ? "All Tasks" : "Filtered Tasks";
+
+            UpdateActionButtons();
+        }
+
+        private string SelectedTaskId
+        {
+            get { return dgvTasks.CurrentRow == null ? null : dgvTasks.CurrentRow.Tag as string; }
+        }
+
+        private void UpdateActionButtons()
+        {
+            bool selected = SelectedTaskId != null;
+            btnViewDetails.Enabled = selected;
+            btnEditTask.Enabled = selected;
+            btnDeleteTask.Enabled = selected;
+        }
+
+        private void ClearFilters()
+        {
+            txtSearch.Clear();
+            cmbCategoryFilter.SelectedIndex = 0;
+            cmbStatusFilter.SelectedIndex = 0;
+            cmbPriorityFilter.SelectedIndex = 0;
+            ApplyFilters();
+        }
+
+        private void DeleteSelectedTask()
+        {
+            string taskId = SelectedTaskId;
+            if (string.IsNullOrEmpty(taskId) || _taskService == null) return;
+
+            TaskItem selected = _taskService.GetById(taskId);
+            if (selected == null) return;
+
+            DialogResult answer = MessageBox.Show(
+                "Delete \"" + selected.Title + "\"? This action cannot be undone.",
+                "Delete Task", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (answer == DialogResult.Yes && _taskService.Delete(taskId))
+                LoadStudentTasks();
         }
 
         // ---------------------------------------------------------------------
