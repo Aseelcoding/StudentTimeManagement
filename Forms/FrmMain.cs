@@ -16,17 +16,19 @@ namespace StudentTimeManagement.Forms
         private Form _currentPage;
         private readonly StudentAccount _student;
         private readonly StudentTaskService _taskService;
+        private readonly ReminderManager _reminderManager;
 
         public event EventHandler LogoutRequested;
 
-        public FrmMain() : this(null, null)
+        public FrmMain() : this(null, null, null)
         {
         }
 
-        public FrmMain(StudentAccount student, StudentTaskService taskService)
+        public FrmMain(StudentAccount student, StudentTaskService taskService, ReminderManager reminderManager)
         {
             _student = student;
             _taskService = taskService;
+            _reminderManager = reminderManager;
             InitializeComponent();
 
             _navButtons.Add("dashboard", btnDashboard);
@@ -131,8 +133,8 @@ namespace StudentTimeManagement.Forms
                         : _taskService.GetAll());
                     return dashboard;
                 case "tasks": return new FrmTasks(_taskService);
-                case "calendar": return new FrmCalendar();
-                case "reminders": return new FrmReminders();
+                case "calendar": return new FrmCalendar(_taskService);
+                case "reminders": return new FrmReminders(_taskService, _reminderManager);
                 case "profile":
                     FrmProfile profile = new FrmProfile();
                     if (_student != null)
