@@ -5,7 +5,7 @@ using StudentTimeManagement.Domain.Enums;
 
 namespace StudentTimeManagement.Application.Services
 {
-    /// <summary>Scopes task operations to the authenticated student's immutable ID.</summary>
+    /// <summary>Scopes task operations to the authenticated account's unique username.</summary>
     public sealed class StudentTaskService
     {
         private readonly string _ownerId;
