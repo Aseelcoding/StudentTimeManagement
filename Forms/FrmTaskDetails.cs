@@ -66,7 +66,7 @@ namespace StudentTimeManagement.Forms
             lblTaskTitle.Text = task.Title;
             lblCategory.Text = task.Category.ToString();
             lblTaskStatus.Text = task.Status == TaskStatus.InProgress ? "In Progress" : task.Status.ToString();
-            lblTaskPriority.Text = task.ManualPriority.ToString();
+            lblTaskPriority.Text = task.EffectivePriority.ToString();
             lblDeadline.Text = task.Deadline.HasValue ? task.Deadline.Value.ToString("MMM d, yyyy") : "No deadline";
             lblDeadlineTime.Text = task.Deadline.HasValue ? task.Deadline.Value.ToString("h:mm tt") : string.Empty;
             lblSchedulingDeadline.Text = task.Deadline.HasValue ? task.Deadline.Value.ToString("f") : "No deadline";
