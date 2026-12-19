@@ -47,6 +47,13 @@ namespace StudentTimeManagement.Tests.Application
             public List<StudentAccount> Items { get; } = new List<StudentAccount>();
             public IList<StudentAccount> GetAll() { return Items.ToList(); }
             public void Add(StudentAccount account) { Items.Add(account); }
+            public void Update(StudentAccount account)
+            {
+                int index = Items.FindIndex(item =>
+                    string.Equals(item.Username, account.Username, StringComparison.OrdinalIgnoreCase));
+                if (index >= 0)
+                    Items[index] = account;
+            }
         }
 
         private sealed class FakeHasher : IPasswordHasher
