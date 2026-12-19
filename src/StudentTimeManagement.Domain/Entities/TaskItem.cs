@@ -44,6 +44,12 @@ namespace StudentTimeManagement.Domain.Entities
         public TaskStatus Status { get; private set; }
         public DateTime CreatedAt { get; private set; }
 
+        /// <summary>Restores the original creation time when loading or editing a task.</summary>
+        public void PreserveCreationTimestamp(DateTime createdAt)
+        {
+            CreatedAt = createdAt;
+        }
+
         public IReadOnlyList<Subtask> Subtasks
         {
             get { return _subtasks.AsReadOnly(); }
