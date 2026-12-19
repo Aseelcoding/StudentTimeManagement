@@ -6,6 +6,7 @@ on:
       - main
   push:
     branches:
+      - main
       - feature/user-registration
       - feature/task-crud-integration
 
