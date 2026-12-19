@@ -18,6 +18,8 @@ namespace StudentTimeManagement.Forms
         private readonly StudentAccount _student;
         private readonly StudentTaskService _taskService;
         private readonly ReminderManager _reminderManager;
+        private Timer _reminderTimer;
+        private NotifyIcon _reminderNotificationIcon;
 
         public event EventHandler LogoutRequested;
 
@@ -47,6 +49,79 @@ namespace StudentTimeManagement.Forms
             if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
             {
                 ShowPage("dashboard");
+                InitializeReminderNotifications();
+            }
+        }
+
+        private void InitializeReminderNotifications()
+        {
+            if (_student == null || _taskService == null || _reminderManager == null)
+                return;
+
+            _reminderNotificationIcon = new NotifyIcon
+            {
+                Icon = System.Drawing.SystemIcons.Information,
+                Visible = true,
+                Text = "Student Time Management"
+            };
+            _reminderNotificationIcon.BalloonTipClicked += delegate
+            {
+                if (!IsDisposed && IsHandleCreated)
+                    BeginInvoke((MethodInvoker)delegate { ShowPage("reminders"); });
+            };
+
+            _reminderTimer = new Timer { Interval = 15000 };
+            _reminderTimer.Tick += delegate { CheckDueReminders(); };
+            Shown += delegate
+            {
+                CheckDueReminders();
+                _reminderTimer.Start();
+            };
+        }
+
+        private void CheckDueReminders()
+        {
+            if (_student == null || _taskService == null || _reminderManager == null ||
+                _reminderNotificationIcon == null)
+                return;
+
+            try
+            {
+                // Keep deadline-based reminders synchronized while the application is running.
+                _reminderManager.ScheduleAutomaticReminders(_student.StudentId);
+
+                Dictionary<string, string> taskTitles = new Dictionary<string, string>();
+                foreach (TaskItem task in _taskService.GetAll())
+                    taskTitles[task.TaskId] = task.Title;
+
+                IList<Reminder> due = _reminderManager.GetDueReminders(_student.StudentId, DateTime.Now);
+                if (due.Count == 0)
+                    return;
+
+                List<string> messages = new List<string>();
+                foreach (Reminder reminder in due)
+                {
+                    string title;
+                    if (!taskTitles.TryGetValue(reminder.TaskId, out title))
+                        title = "your task";
+                    messages.Add(reminder.GetMessage(title));
+                }
+
+                string body = due.Count == 1
+                    ? messages[0]
+                    : due.Count + " reminders are due:\n" + string.Join("\n", messages.GetRange(0, Math.Min(3, messages.Count)));
+                if (messages.Count > 3)
+                    body += "\nAnd " + (messages.Count - 3) + " more...";
+
+                _reminderNotificationIcon.ShowBalloonTip(
+                    10000,
+                    due.Count == 1 ? "Task reminder" : "Task reminders",
+                    body,
+                    ToolTipIcon.Info);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Reminder notification error: " + ex);
             }
         }
 
@@ -272,6 +347,20 @@ namespace StudentTimeManagement.Forms
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
+            if (_reminderTimer != null)
+            {
+                _reminderTimer.Stop();
+                _reminderTimer.Dispose();
+                _reminderTimer = null;
+            }
+
+            if (_reminderNotificationIcon != null)
+            {
+                _reminderNotificationIcon.Visible = false;
+                _reminderNotificationIcon.Dispose();
+                _reminderNotificationIcon = null;
+            }
+
             if (_currentPage != null)
             {
                 pnlContent.Controls.Remove(_currentPage);
