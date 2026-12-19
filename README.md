@@ -24,7 +24,7 @@ The solution includes implementation for the following areas:
 - **Calendar:** A calendar page connected to the task service.
 - **Reminder logic:** Services for scheduling automatic reminders, adding custom reminders, and retrieving due reminders.
 
-> **Implementation note:** Some UI workflows are still in progress. In particular, the Add, Edit, and View Details screens are not yet fully connected to the application services. Reminder delivery also needs end-to-end verification in the running application. The capabilities above describe implemented project logic and connected areas, not a claim that every workflow is complete.
+> **Implementation note:** Add, Edit, View Details, and task deletion are now connected to the task service in the task workflow branch. These changes are awaiting automated Windows build/test validation and interactive verification. Reminder delivery still needs end-to-end verification in the running application.
 
 ## Architecture
 
@@ -88,6 +88,6 @@ The test project includes coverage for task management, deadline-based priority 
 
 ## Project Status
 
-This is an active academic group project. The layered structure and core services are in place, while parts of the user interface and end-to-end workflows are still being completed and tested.
+This is an active academic group project. Core task CRUD workflows are connected to the existing application services. Remaining work includes end-to-end reminder delivery verification, broader UI testing, and final validation on a Windows desktop.
 
 The application is intended to support offline task management. Integration with external university platforms is optional and is not required for the core application.
