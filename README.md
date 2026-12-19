@@ -260,6 +260,7 @@ The following GitHub accounts have authored commits in this repository's history
 | [@risalahleles87-coder](https://github.com/risalahleles87-coder) | Risalah Magadina Leles |
 | [@shujaatfida512-cyber](https://github.com/shujaatfida512-cyber) | GitHub account name |
 | [@sulaiman206](https://github.com/sulaiman206) | GitHub account name |
+| [@fatinafifah19](https://github.com/fatinafifah19) | GitHub account name |
 
 This list is based on Git commit authorship, not a verified roster of every member of the academic group. Add any group member who contributed outside the repository after confirming their preferred name and GitHub account.
 
