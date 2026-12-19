@@ -32,6 +32,24 @@ namespace StudentTimeManagement.Tests.Application
                 manager.Register("456", "Second Student", "sulaiman", "password123"));
         }
 
+        [Fact]
+        public void ResetPassword_ChangesPassword_AndRotatesRecoveryCode()
+        {
+            InMemoryUsers repository = new InMemoryUsers();
+            RegistrationManager registration = new RegistrationManager(repository, new FakeHasher());
+            string recoveryCode = registration.Register("123", "Student", "user", "oldpassword");
+
+            PasswordRecoveryManager recovery =
+                new PasswordRecoveryManager(repository, new FakeHasher(), new FakeVerifier());
+
+            string replacementCode = recovery.ResetPassword("user", recoveryCode, "newpassword");
+
+            Assert.NotNull(replacementCode);
+            Assert.Equal("newpassword", repository.Items[0].PasswordHash);
+            Assert.Null(recovery.ResetPassword("user", recoveryCode, "anotherpass"));
+            Assert.NotNull(recovery.ResetPassword("user", replacementCode, "anotherpass"));
+        }
+
         [Theory]
         [InlineData("")]
         [InlineData("short")]
@@ -60,7 +78,15 @@ namespace StudentTimeManagement.Tests.Application
         {
             public PasswordHashResult Hash(string password)
             {
-                return new PasswordHashResult("hash", "salt", 600000);
+                return new PasswordHashResult(password, "salt", 600000);
+            }
+        }
+
+        private sealed class FakeVerifier : IPasswordVerifier
+        {
+            public bool Verify(string password, string passwordHash, string passwordSalt, int iterations)
+            {
+                return string.Equals(password, passwordHash, StringComparison.Ordinal);
             }
         }
     }
