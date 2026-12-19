@@ -59,9 +59,36 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
                     Username = account.Username,
                     PasswordHash = account.PasswordHash,
                     PasswordSalt = account.PasswordSalt,
-                    PasswordIterations = account.PasswordIterations
+                    PasswordIterations = account.PasswordIterations,
+                    RecoveryCodeHash = account.RecoveryCodeHash,
+                    RecoveryCodeSalt = account.RecoveryCodeSalt,
+                    RecoveryCodeIterations = account.RecoveryCodeIterations
                 });
 
+                WriteRecords(records);
+            }
+        }
+
+        public void Update(StudentAccount account)
+        {
+            if (account == null)
+                throw new ArgumentNullException("account");
+
+            lock (_sync)
+            {
+                List<AccountRecord> records = ReadRecords();
+                AccountRecord record = records.FirstOrDefault(r =>
+                    string.Equals(r.Username, account.Username, StringComparison.OrdinalIgnoreCase));
+
+                if (record == null)
+                    throw new InvalidOperationException("The account could not be found.");
+
+                record.PasswordHash = account.PasswordHash;
+                record.PasswordSalt = account.PasswordSalt;
+                record.PasswordIterations = account.PasswordIterations;
+                record.RecoveryCodeHash = account.RecoveryCodeHash;
+                record.RecoveryCodeSalt = account.RecoveryCodeSalt;
+                record.RecoveryCodeIterations = account.RecoveryCodeIterations;
                 WriteRecords(records);
             }
         }
@@ -222,7 +249,10 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
                 record.Username,
                 record.PasswordHash,
                 record.PasswordSalt,
-                record.PasswordIterations);
+                record.PasswordIterations,
+                record.RecoveryCodeHash,
+                record.RecoveryCodeSalt,
+                record.RecoveryCodeIterations);
         }
 
         [DataContract]
@@ -234,6 +264,9 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
             [DataMember(Order = 4)] public string PasswordHash { get; set; }
             [DataMember(Order = 5)] public string PasswordSalt { get; set; }
             [DataMember(Order = 6)] public int PasswordIterations { get; set; }
+            [DataMember(Order = 7, EmitDefaultValue = false)] public string RecoveryCodeHash { get; set; }
+            [DataMember(Order = 8, EmitDefaultValue = false)] public string RecoveryCodeSalt { get; set; }
+            [DataMember(Order = 9, EmitDefaultValue = false)] public int RecoveryCodeIterations { get; set; }
         }
     }
 }
