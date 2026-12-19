@@ -2,6 +2,7 @@
 using StudentTimeManagement.Application.Services;
 using StudentTimeManagement.Domain.Entities;
 using StudentTimeManagement.Domain.Enums;
+using TaskStatus = StudentTimeManagement.Domain.Enums.TaskStatus;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -127,6 +128,18 @@ namespace StudentTimeManagement.Forms
         private string SelectedTaskId
         {
             get { return dgvTasks.CurrentRow == null ? null : dgvTasks.CurrentRow.Tag as string; }
+        }
+
+        /// <summary>Returns the currently selected task, scoped to the signed-in student.</summary>
+        public TaskItem SelectedTask
+        {
+            get
+            {
+                string taskId = SelectedTaskId;
+                return string.IsNullOrEmpty(taskId) || _taskService == null
+                    ? null
+                    : _taskService.GetById(taskId);
+            }
         }
 
         private void UpdateActionButtons()

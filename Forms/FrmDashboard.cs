@@ -1,6 +1,7 @@
 ﻿using StudentTimeManagement.Forms.UI;
 using StudentTimeManagement.Domain.Entities;
 using StudentTimeManagement.Domain.Enums;
+using TaskStatus = StudentTimeManagement.Domain.Enums.TaskStatus;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
