@@ -9,7 +9,8 @@ namespace StudentTimeManagement.Domain.Entities
     {
         public StudentAccount(string studentId, string fullName, string username,
             string passwordHash, string passwordSalt, int passwordIterations,
-            string recoveryCodeHash = null, string recoveryCodeSalt = null, int recoveryCodeIterations = 0)
+            string recoveryCodeHash = null, string recoveryCodeSalt = null, int recoveryCodeIterations = 0,
+            DateTime? createdAtUtc = null)
         {
             if (string.IsNullOrWhiteSpace(studentId))
                 throw new ArgumentException("Student ID is required.", "studentId");
@@ -33,6 +34,7 @@ namespace StudentTimeManagement.Domain.Entities
             RecoveryCodeHash = recoveryCodeHash;
             RecoveryCodeSalt = recoveryCodeSalt;
             RecoveryCodeIterations = recoveryCodeIterations;
+            CreatedAtUtc = createdAtUtc ?? DateTime.UtcNow;
         }
 
         public string StudentId { get; private set; }
@@ -44,6 +46,7 @@ namespace StudentTimeManagement.Domain.Entities
         public string RecoveryCodeHash { get; private set; }
         public string RecoveryCodeSalt { get; private set; }
         public int RecoveryCodeIterations { get; private set; }
+        public DateTime CreatedAtUtc { get; private set; }
 
         public void SetRecoveryCode(string hash, string salt, int iterations)
         {
