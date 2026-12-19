@@ -45,8 +45,7 @@ namespace StudentTimeManagement.Forms
 
             lblAccountStatus.Text = "Active";
             lblAccountStatusInfo.Text = "Active";
-            // StudentAccount currently does not persist a registration timestamp.
-            lblAccountCreated.Text = "Not recorded";
+            lblAccountCreated.Text = student.CreatedAtUtc.ToLocalTime().ToString("MMM dd, yyyy");
         }
 
         // ---------------------------------------------------------------------
