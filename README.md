@@ -98,7 +98,7 @@ This section describes the implemented classes and their responsibilities. It re
 
 | Class | Responsibility |
 |---|---|
-| TaskItem | Abstract base entity shared by all tasks. Holds identity, owner, title, description, deadline, priority, status, creation time, subtasks, and reminders. Provides progress, overdue, status, and reminder operations. |
+| TaskItem | Abstract base entity shared by all tasks. Holds identity, owner, title, description, deadline, priority, status, creation time, subtasks, and reminders. Provides progress, overdue, status, reminder, and creation-timestamp restoration operations. |
 | AcademicTask | Represents coursework and academic tasks; stores the related course name. |
 | WorkTask | Represents employment tasks; stores workplace and shift start/end times. |
 | PersonalTask | Represents personal activities; stores activity type and recurrence information. |
@@ -126,13 +126,13 @@ This section describes the implemented classes and their responsibilities. It re
 |---|---|
 | IStorage | Defines loading and saving task collections. |
 | IUserRepository | Defines account retrieval, creation, and update operations. |
-| IPasswordHasher | Defines password and recovery-code hashing. |
-| IPasswordVerifier | Defines password and recovery-code verification. |
 
 #### Services and supporting types
 
 | Class / Type | Responsibility |
 |---|---|
+| IPasswordHasher | Defines the hashing contract used by registration and recovery workflows. |
+| IPasswordVerifier | Defines the verification contract used by authentication and recovery workflows. |
 | AuthenticationManager | Finds an account by username and verifies the supplied password. |
 | RegistrationManager | Validates registration data, creates a hashed password and recovery code, and saves the new account. |
 | PasswordRecoveryManager | Verifies a recovery code, resets the password, and rotates the recovery code after successful use. |
@@ -232,7 +232,7 @@ The application stores data under:
     ├── tasks.json
     └── tasks.json.bak
 
-The files are created when the application saves account or task data. Do not commit personal account data or local task files to the repository.
+The files are created when the application saves account or task data. Task creation timestamps are retained when tasks are reloaded and edited. Do not commit personal account data or local task files to the repository.
 
 ### Run automated tests
 
