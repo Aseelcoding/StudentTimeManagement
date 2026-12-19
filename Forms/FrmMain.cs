@@ -121,46 +121,46 @@ namespace StudentTimeManagement.Forms
             _reminderToast = new Panel
             {
                 Name = "pnlReminderToast",
-                Size = new System.Drawing.Size(370, 118),
-                BackColor = System.Drawing.Color.FromArgb(31, 41, 55),
+                Size = new System.Drawing.Size(360, 82),
+                BackColor = System.Drawing.Color.FromArgb(37, 29, 58),
                 Visible = false,
                 Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Padding = new Padding(16, 12, 16, 12)
+                Padding = new Padding(12, 8, 12, 8)
             };
 
             Panel accent = new Panel
             {
-                BackColor = System.Drawing.Color.FromArgb(59, 130, 246),
+                BackColor = System.Drawing.Color.FromArgb(167, 139, 250),
                 Dock = DockStyle.Left,
                 Width = 4
             };
             _toastTitle = new Label
             {
                 AutoSize = false,
-                Location = new System.Drawing.Point(18, 12),
-                Size = new System.Drawing.Size(292, 22),
+                Location = new System.Drawing.Point(16, 8),
+                Size = new System.Drawing.Size(290, 18),
                 Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold),
-                ForeColor = System.Drawing.Color.FromArgb(96, 165, 250),
+                ForeColor = System.Drawing.Color.FromArgb(196, 181, 253),
                 Text = "TASK REMINDER"
             };
             _toastMessage = new Label
             {
                 AutoSize = false,
-                Location = new System.Drawing.Point(18, 38),
-                Size = new System.Drawing.Size(330, 62),
+                Location = new System.Drawing.Point(16, 29),
+                Size = new System.Drawing.Size(310, 44),
                 Font = new System.Drawing.Font("Segoe UI", 9F),
-                ForeColor = System.Drawing.Color.FromArgb(243, 244, 246),
+                ForeColor = System.Drawing.Color.FromArgb(245, 243, 255),
                 Text = string.Empty
             };
             Button close = new Button
             {
                 Text = "×",
                 FlatStyle = FlatStyle.Flat,
-                BackColor = System.Drawing.Color.FromArgb(31, 41, 55),
-                ForeColor = System.Drawing.Color.FromArgb(156, 163, 175),
+                BackColor = System.Drawing.Color.FromArgb(37, 29, 58),
+                ForeColor = System.Drawing.Color.FromArgb(196, 181, 253),
                 Font = new System.Drawing.Font("Segoe UI", 12F),
-                Size = new System.Drawing.Size(28, 28),
-                Location = new System.Drawing.Point(334, 6),
+                Size = new System.Drawing.Size(26, 26),
+                Location = new System.Drawing.Point(326, 3),
                 Cursor = Cursors.Hand
             };
             close.FlatAppearance.BorderSize = 0;
