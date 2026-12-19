@@ -185,25 +185,37 @@ This section describes the implemented classes and their responsibilities. It re
 | Pbkdf2PasswordHasherTests | Password hash generation and verification. |
 | InMemoryStorage | In-memory task storage test double. |
 
-## Screenshots
+## Application Screenshots
 
-Create a folder named screenshots in the repository root. Save each screenshot using the corresponding form class name:
+The following screenshots show the current user interface of the application. Images are stored in the `screenshots/` directory.
 
-    screenshots/
-    ├── FrmLogin.png
-    ├── FrmRegister.png
-    ├── FrmForgotPassword.png
-    ├── FrmMain.png
-    ├── FrmDashboard.png
-    ├── FrmTasks.png
-    ├── FrmAddEditTask.png
-    ├── FrmTaskDetails.png
-    ├── FrmCalendar.png
-    ├── FrmReminders.png
-    ├── FrmProfile.png
-    └── FrmSettings.png
+### Account
 
-When the images are added, embed them in this section using relative Markdown image paths. The repository currently contains no committed form screenshots.
+| Login | Create Account |
+|---|---|
+| ![Login](screenshots/frmLogin.png) | ![Create Account](screenshots/frmCreateAccount.png) |
+
+### Main Application
+
+| Dashboard | Tasks |
+|---|---|
+| ![Dashboard](screenshots/frmDashboard.png) | ![Tasks](screenshots/frmTasks.png) |
+
+| Calendar | Profile |
+|---|---|
+| ![Calendar](screenshots/frmCalendar.png) | ![Profile](screenshots/frmProfile.png) |
+
+| Settings | Reminders |
+|---|---|
+| ![Settings](screenshots/frmSettings.png) | ![Reminders](screenshots/frmReminders.png) |
+
+### Task and Reminder Forms
+
+| Add Task | Add Reminder |
+|---|---|
+| ![Add Task](screenshots/frmAddTask.png) | ![Add Reminder](screenshots/frmAddReminder.png) |
+
+
 
 ## Getting Started
 
