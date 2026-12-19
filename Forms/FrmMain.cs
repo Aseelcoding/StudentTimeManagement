@@ -19,7 +19,10 @@ namespace StudentTimeManagement.Forms
         private readonly StudentTaskService _taskService;
         private readonly ReminderManager _reminderManager;
         private Timer _reminderTimer;
-        private NotifyIcon _reminderNotificationIcon;
+        private Timer _toastDismissTimer;
+        private Panel _reminderToast;
+        private Label _toastTitle;
+        private Label _toastMessage;
 
         public event EventHandler LogoutRequested;
 
@@ -58,17 +61,7 @@ namespace StudentTimeManagement.Forms
             if (_student == null || _taskService == null || _reminderManager == null)
                 return;
 
-            _reminderNotificationIcon = new NotifyIcon
-            {
-                Icon = System.Drawing.SystemIcons.Information,
-                Visible = true,
-                Text = "Student Time Management"
-            };
-            _reminderNotificationIcon.BalloonTipClicked += delegate
-            {
-                if (!IsDisposed && IsHandleCreated)
-                    BeginInvoke((MethodInvoker)delegate { ShowPage("reminders"); });
-            };
+            CreateReminderToast();
 
             _reminderTimer = new Timer { Interval = 15000 };
             _reminderTimer.Tick += delegate { CheckDueReminders(); };
@@ -82,7 +75,7 @@ namespace StudentTimeManagement.Forms
         private void CheckDueReminders()
         {
             if (_student == null || _taskService == null || _reminderManager == null ||
-                _reminderNotificationIcon == null)
+                _reminderToast == null)
                 return;
 
             try
@@ -113,16 +106,118 @@ namespace StudentTimeManagement.Forms
                 if (messages.Count > 3)
                     body += "\nAnd " + (messages.Count - 3) + " more...";
 
-                _reminderNotificationIcon.ShowBalloonTip(
-                    10000,
-                    due.Count == 1 ? "Task reminder" : "Task reminders",
-                    body,
-                    ToolTipIcon.Info);
+                ShowReminderToast(
+                    due.Count == 1 ? "TASK REMINDER" : due.Count + " TASK REMINDERS",
+                    body);
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine("Reminder notification error: " + ex);
             }
+        }
+
+        private void CreateReminderToast()
+        {
+            _reminderToast = new Panel
+            {
+                Name = "pnlReminderToast",
+                Size = new System.Drawing.Size(370, 118),
+                BackColor = System.Drawing.Color.FromArgb(31, 41, 55),
+                Visible = false,
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Padding = new Padding(16, 12, 16, 12)
+            };
+
+            Panel accent = new Panel
+            {
+                BackColor = System.Drawing.Color.FromArgb(59, 130, 246),
+                Dock = DockStyle.Left,
+                Width = 4
+            };
+            _toastTitle = new Label
+            {
+                AutoSize = false,
+                Location = new System.Drawing.Point(18, 12),
+                Size = new System.Drawing.Size(292, 22),
+                Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold),
+                ForeColor = System.Drawing.Color.FromArgb(96, 165, 250),
+                Text = "TASK REMINDER"
+            };
+            _toastMessage = new Label
+            {
+                AutoSize = false,
+                Location = new System.Drawing.Point(18, 38),
+                Size = new System.Drawing.Size(330, 62),
+                Font = new System.Drawing.Font("Segoe UI", 9F),
+                ForeColor = System.Drawing.Color.FromArgb(243, 244, 246),
+                Text = string.Empty
+            };
+            Button close = new Button
+            {
+                Text = "×",
+                FlatStyle = FlatStyle.Flat,
+                BackColor = System.Drawing.Color.FromArgb(31, 41, 55),
+                ForeColor = System.Drawing.Color.FromArgb(156, 163, 175),
+                Font = new System.Drawing.Font("Segoe UI", 12F),
+                Size = new System.Drawing.Size(28, 28),
+                Location = new System.Drawing.Point(334, 6),
+                Cursor = Cursors.Hand
+            };
+            close.FlatAppearance.BorderSize = 0;
+            close.Click += delegate { HideReminderToast(); };
+
+            _reminderToast.Controls.Add(accent);
+            _reminderToast.Controls.Add(_toastTitle);
+            _reminderToast.Controls.Add(_toastMessage);
+            _reminderToast.Controls.Add(close);
+            _reminderToast.Click += delegate { OpenRemindersFromToast(); };
+            _toastTitle.Click += delegate { OpenRemindersFromToast(); };
+            _toastMessage.Click += delegate { OpenRemindersFromToast(); };
+            pnlWorkspace.Controls.Add(_reminderToast);
+            _reminderToast.BringToFront();
+
+            _toastDismissTimer = new Timer { Interval = 8000 };
+            _toastDismissTimer.Tick += delegate { HideReminderToast(); };
+            pnlWorkspace.Resize += delegate { PositionReminderToast(); };
+            PositionReminderToast();
+        }
+
+        private void PositionReminderToast()
+        {
+            if (_reminderToast == null)
+                return;
+
+            _reminderToast.Location = new System.Drawing.Point(
+                Math.Max(12, pnlWorkspace.ClientSize.Width - _reminderToast.Width - 24),
+                86);
+        }
+
+        private void ShowReminderToast(string title, string message)
+        {
+            if (_reminderToast == null || IsDisposed)
+                return;
+
+            _toastTitle.Text = title;
+            _toastMessage.Text = message;
+            PositionReminderToast();
+            _reminderToast.Visible = true;
+            _reminderToast.BringToFront();
+            _toastDismissTimer.Stop();
+            _toastDismissTimer.Start();
+        }
+
+        private void HideReminderToast()
+        {
+            if (_toastDismissTimer != null)
+                _toastDismissTimer.Stop();
+            if (_reminderToast != null)
+                _reminderToast.Visible = false;
+        }
+
+        private void OpenRemindersFromToast()
+        {
+            HideReminderToast();
+            ShowPage("reminders");
         }
 
         public void SetStudentName(string fullName)
@@ -354,11 +449,18 @@ namespace StudentTimeManagement.Forms
                 _reminderTimer = null;
             }
 
-            if (_reminderNotificationIcon != null)
+            if (_toastDismissTimer != null)
             {
-                _reminderNotificationIcon.Visible = false;
-                _reminderNotificationIcon.Dispose();
-                _reminderNotificationIcon = null;
+                _toastDismissTimer.Stop();
+                _toastDismissTimer.Dispose();
+                _toastDismissTimer = null;
+            }
+
+            if (_reminderToast != null)
+            {
+                pnlWorkspace.Controls.Remove(_reminderToast);
+                _reminderToast.Dispose();
+                _reminderToast = null;
             }
 
             if (_currentPage != null)
