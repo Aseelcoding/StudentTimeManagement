@@ -112,6 +112,7 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
             TaskRecord r = new TaskRecord
             {
                 TaskId = task.TaskId, OwnerId = task.OwnerId, Title = task.Title,
+                CreatedAt = task.CreatedAt,
                 Description = task.Description, Deadline = task.Deadline,
                 ManualPriority = (int)task.ManualPriority, Status = (int)task.Status,
                 Type = GetTypeName(task), Subtasks = task.Subtasks.Select(s => new SubtaskRecord
@@ -150,6 +151,8 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
                 case "Organisational": task = new OrganisationalTask(r.TaskId,r.OwnerId,r.Title,r.Description,deadline,priority,r.Detail1,r.Detail2); break;
                 default: throw new InvalidDataException("Unsupported task type: " + r.Type);
             }
+            if (r.CreatedAt != DateTime.MinValue)
+                task.PreserveCreationTimestamp(r.CreatedAt);
             TaskStatus status = (TaskStatus)r.Status;
             if (Enum.IsDefined(typeof(TaskStatus), status)) task.ChangeStatus(status);
             if (r.Subtasks != null)
@@ -197,6 +200,7 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
             [DataMember(Order=15)] public DateTime Date2 { get; set; }
             [DataMember(Order=16)] public List<SubtaskRecord> Subtasks { get; set; }
             [DataMember(Order=17)] public List<ReminderRecord> Reminders { get; set; }
+            [DataMember(Order=18, EmitDefaultValue=false)] public DateTime CreatedAt { get; set; }
         }
         [DataContract] private sealed class SubtaskRecord
         {
