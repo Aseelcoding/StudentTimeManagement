@@ -62,7 +62,8 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
                     PasswordIterations = account.PasswordIterations,
                     RecoveryCodeHash = account.RecoveryCodeHash,
                     RecoveryCodeSalt = account.RecoveryCodeSalt,
-                    RecoveryCodeIterations = account.RecoveryCodeIterations
+                    RecoveryCodeIterations = account.RecoveryCodeIterations,
+                    CreatedAtUtc = account.CreatedAtUtc
                 });
 
                 WriteRecords(records);
@@ -252,7 +253,8 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
                 record.PasswordIterations,
                 record.RecoveryCodeHash,
                 record.RecoveryCodeSalt,
-                record.RecoveryCodeIterations);
+                record.RecoveryCodeIterations,
+                record.CreatedAtUtc == DateTime.MinValue ? (DateTime?)null : record.CreatedAtUtc);
         }
 
         [DataContract]
@@ -267,6 +269,7 @@ namespace StudentTimeManagement.Infrastructure.Persistence.Json
             [DataMember(Order = 7, EmitDefaultValue = false)] public string RecoveryCodeHash { get; set; }
             [DataMember(Order = 8, EmitDefaultValue = false)] public string RecoveryCodeSalt { get; set; }
             [DataMember(Order = 9, EmitDefaultValue = false)] public int RecoveryCodeIterations { get; set; }
+            [DataMember(Order = 10)] public DateTime CreatedAtUtc { get; set; }
         }
     }
 }
