@@ -129,6 +129,9 @@ namespace StudentTimeManagement.Application.Services
 
             if (loadedTasks != null)
                 _tasks.AddRange(loadedTasks);
+
+            foreach (TaskItem task in _tasks)
+                task.UpdateCalculatedPriority(_priorityCalculator, DateTime.Now);
         }
 
         private void Save()
