@@ -332,12 +332,6 @@ namespace StudentTimeManagement.Forms
                     : dtpDeadline.Value.Date;
                 DateTime start = eventDate.Add(dtpStartTime.Value.TimeOfDay);
                 DateTime end = eventDate.Add(dtpEndTime.Value.TimeOfDay);
-                if (_existingTask is EventTask)
-                {
-                    EventTask oldEvent = (EventTask)_existingTask;
-                    start = eventDate.Add(oldEvent.StartTime.TimeOfDay);
-                    end = eventDate.Add(oldEvent.EndTime.TimeOfDay);
-                }
                 if (end <= start)
                     end = end.AddDays(1);
 
