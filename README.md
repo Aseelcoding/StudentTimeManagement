@@ -181,6 +181,7 @@ This section describes the implemented classes and their responsibilities. It re
 | TaskManagerTests | Task creation, retrieval, updates, deletion, and status changes. |
 | TaskCategoryTests | Task category and domain behavior. |
 | JsonUserRepositoryTests | Account JSON persistence, uniqueness, and backup recovery. |
+| JsonTaskStorageTests | Task JSON persistence, including creation timestamps, priority mode, task status, subtasks, and missing-file behavior. |
 | Pbkdf2PasswordHasherTests | Password hash generation and verification. |
 | InMemoryStorage | In-memory task storage test double. |
 
@@ -240,7 +241,7 @@ Run the tests from Visual Studio Test Explorer, or from a Windows terminal:
 
     dotnet test tests/StudentTimeManagement.Tests/StudentTimeManagement.Tests.csproj --configuration Release
 
-The GitHub Actions workflow rebuilds the .NET Framework 4.8 WinForms project and runs the xUnit test project on Windows for pushes to main and pull requests targeting main.
+The GitHub Actions workflow rebuilds the .NET Framework 4.8 WinForms project and runs the xUnit test project on Windows for pushes to main.
 
 ## Known Limitations
 
@@ -260,9 +261,9 @@ The following GitHub accounts have authored commits in this repository's history
 | [@risalahleles87-coder](https://github.com/risalahleles87-coder) | Risalah Magadina Leles |
 | [@shujaatfida512-cyber](https://github.com/shujaatfida512-cyber) | GitHub account name |
 | [@sulaiman206](https://github.com/sulaiman206) | GitHub account name |
-| [@fatinafifah19](https://github.com/fatinafifah19) | GitHub account name |
+| [@fatinafifah19](https://github.com/fatinafifah19) | Added JSON task-storage persistence tests, including round-trip preservation checks. |
 
-This list is based on Git commit authorship, not a verified roster of every member of the academic group. Add any group member who contributed outside the repository after confirming their preferred name and GitHub account.
+This list is based on Git commit authorship, not a verified roster of every member of the academic group. Contributions are represented by changes committed under each contributor's GitHub identity. Add any group member who contributed outside the repository after confirming their preferred name and GitHub account.
 
 ## Project Information
 
