@@ -33,6 +33,7 @@ namespace StudentTimeManagement
         /// Raised when the user asks to open the registration screen (FrmRegister).
         /// </summary>
         public event EventHandler CreateAccountRequested;
+        public event EventHandler ForgotPasswordRequested;
 
         /// <summary>Raised after the authentication layer reports a successful login.</summary>
         public event EventHandler LoginSucceeded;
@@ -288,7 +289,11 @@ namespace StudentTimeManagement
 
         private void lnkForgotPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            MessageBox.Show("Forgot Password link clicked. This is a placeholder for the password recovery logic.", "Forgot Password", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            EventHandler handler = ForgotPasswordRequested;
+            if (handler != null)
+                handler(this, EventArgs.Empty);
+            else
+                ShowError("Password recovery is currently unavailable.");
         }
 
         private void lnkCreateAccount_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
