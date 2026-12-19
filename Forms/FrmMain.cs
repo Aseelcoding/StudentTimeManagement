@@ -14,6 +14,7 @@ namespace StudentTimeManagement.Forms
             new Dictionary<string, RoundedButton>(StringComparer.OrdinalIgnoreCase);
 
         private Form _currentPage;
+        private string _selectedTaskId;
         private readonly StudentAccount _student;
         private readonly StudentTaskService _taskService;
         private readonly ReminderManager _reminderManager;
@@ -97,7 +98,17 @@ namespace StudentTimeManagement.Forms
 
         private void ShowPage(string key)
         {
-            Form page = CreatePage(key);
+            ShowPage(key, null);
+        }
+
+        private void ShowPage(string key, TaskItem selectedTask)
+        {
+            if (selectedTask != null)
+                _selectedTaskId = selectedTask.TaskId;
+            else if (key == "tasks" || key == "dashboard")
+                _selectedTaskId = null;
+
+            Form page = CreatePage(key, selectedTask);
             if (page == null)
                 return;
 
@@ -122,7 +133,7 @@ namespace StudentTimeManagement.Forms
                 SetActiveNavigation(key);
         }
 
-        private Form CreatePage(string key)
+        private Form CreatePage(string key, TaskItem selectedTask)
         {
             switch (key)
             {
@@ -141,8 +152,24 @@ namespace StudentTimeManagement.Forms
                         profile.LoadStudent(_student);
                     return profile;
                 case "settings": return new FrmSettings();
-                case "task-details": return new FrmTaskDetails();
-                case "add-edit-task": return new FrmAddEditTask();
+                case "task-details":
+                    FrmTaskDetails details = new FrmTaskDetails(_taskService,
+                        selectedTask ?? (_taskService == null || string.IsNullOrEmpty(_selectedTaskId)
+                            ? null : _taskService.GetById(_selectedTaskId)));
+                    details.EditRequested += delegate
+                    {
+                        TaskItem task = _taskService == null || string.IsNullOrEmpty(_selectedTaskId)
+                            ? null : _taskService.GetById(_selectedTaskId);
+                        if (task != null)
+                            ShowPage("add-edit-task", task);
+                    };
+                    details.TaskDeleted += delegate { ShowPage("tasks"); };
+                    return details;
+                case "add-edit-task":
+                    FrmAddEditTask editor = new FrmAddEditTask(_taskService,
+                        _student == null ? null : _student.StudentId, selectedTask);
+                    editor.TaskSaved += delegate { ShowPage("tasks"); };
+                    return editor;
                 default: return null;
             }
         }
@@ -188,20 +215,29 @@ namespace StudentTimeManagement.Forms
 
         private void WirePageNavigation(Form page)
         {
-            // Dashboard and task-list navigation.
             WireButton(page, "btnAddTask", delegate { ShowPage("add-edit-task"); });
             WireButton(page, "btnViewAllTasks", delegate { ShowPage("tasks"); });
-            WireButton(page, "btnViewDetails", delegate { ShowPage("task-details"); });
-            WireButton(page, "btnViewDetails1", delegate { ShowPage("task-details"); });
-            WireButton(page, "btnViewDetails2", delegate { ShowPage("task-details"); });
-            WireButton(page, "btnEditTask", delegate { ShowPage("add-edit-task"); });
-            WireButton(page, "btnEditTaskFooter", delegate { ShowPage("add-edit-task"); });
 
-            // Return and cancel actions.
+            FrmTasks tasksPage = page as FrmTasks;
+            if (tasksPage != null)
+            {
+                WireButton(page, "btnViewDetails", delegate
+                {
+                    TaskItem task = tasksPage.SelectedTask;
+                    if (task != null)
+                        ShowPage("task-details", task);
+                });
+                WireButton(page, "btnEditTask", delegate
+                {
+                    TaskItem task = tasksPage.SelectedTask;
+                    if (task != null)
+                        ShowPage("add-edit-task", task);
+                });
+            }
+
             WireButton(page, "btnBackToTasks", delegate { ShowPage("tasks"); });
             WireButton(page, "btnCancel", delegate { ShowPage("tasks"); });
 
-            // Legacy navigation controls on pages that still contain them.
             WireButton(page, "btnDashboard", delegate { ShowPage("dashboard"); });
             WireButton(page, "btnTasks", delegate { ShowPage("tasks"); });
             WireButton(page, "btnCalendar", delegate { ShowPage("calendar"); });
