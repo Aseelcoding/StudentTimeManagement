@@ -97,7 +97,7 @@ namespace StudentTimeManagement.Forms
                 filtered = filtered.Where(t => string.Equals(t.Status.ToString(), status.Replace(" ", string.Empty), StringComparison.OrdinalIgnoreCase));
 
             if (!string.IsNullOrEmpty(priority) && priority != "All Priorities")
-                filtered = filtered.Where(t => string.Equals(t.ManualPriority.ToString(), priority, StringComparison.OrdinalIgnoreCase));
+                filtered = filtered.Where(t => string.Equals(t.EffectivePriority.ToString(), priority, StringComparison.OrdinalIgnoreCase));
 
             List<TaskItem> visible = filtered
                 .OrderBy(t => t.Deadline.HasValue ? t.Deadline.Value : DateTime.MaxValue)
@@ -110,7 +110,7 @@ namespace StudentTimeManagement.Forms
                     task.Title,
                     task.Category.ToString(),
                     task.Deadline.HasValue ? task.Deadline.Value.ToString("MMM d, yyyy h:mm tt") : "No deadline",
-                    task.ManualPriority.ToString(),
+                    task.EffectivePriority.ToString(),
                     task.Status == TaskStatus.InProgress ? "In Progress" : task.Status.ToString());
                 dgvTasks.Rows[row].Tag = task.TaskId;
             }
