@@ -26,6 +26,31 @@ namespace StudentTimeManagement.Tests.Application
         }
 
         [Fact]
+        public void AddTask_ShouldExposeCalculatedPriority_WhenAutomaticModeIsEnabled()
+        {
+            DateTime now = DateTime.Now;
+            TaskManager manager = CreateManager(new InMemoryStorage());
+            TaskItem task = CreateTask("automatic-task", "student-1", now.AddHours(12));
+            task.SetPriorityMode(true);
+
+            manager.AddTask(task, now);
+
+            Assert.True(task.IsPriorityAutomatic);
+            Assert.Equal(Priority.High, task.EffectivePriority);
+        }
+
+        [Fact]
+        public void EffectivePriority_ShouldUseManualValue_WhenAutomaticModeIsDisabled()
+        {
+            DateTime now = DateTime.Now;
+            TaskItem task = CreateTask("manual-task", "student-1", now.AddHours(12));
+            task.SetPriorityMode(false);
+            task.UpdateCalculatedPriority(new DeadlinePriorityCalculator(), now);
+
+            Assert.Equal(Priority.Medium, task.EffectivePriority);
+        }
+
+        [Fact]
         public void AddTask_ShouldRejectDuplicateTaskId()
         {
             DateTime now = DateTime.Now;
