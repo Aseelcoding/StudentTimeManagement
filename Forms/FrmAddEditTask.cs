@@ -132,7 +132,10 @@ namespace StudentTimeManagement.Forms
         private void ApplyPriorityMode()
         {
             if (_existingTask != null)
-                rdoManualPriority.Checked = true;
+            {
+                rdoAutomaticPriority.Checked = _existingTask.IsPriorityAutomatic;
+                rdoManualPriority.Checked = !_existingTask.IsPriorityAutomatic;
+            }
             else if (!rdoManualPriority.Checked && !rdoAutomaticPriority.Checked)
                 rdoManualPriority.Checked = true;
 
@@ -246,6 +249,7 @@ namespace StudentTimeManagement.Forms
             try
             {
                 TaskItem task = BuildTask(title);
+                task.SetPriorityMode(rdoAutomaticPriority.Checked);
                 if (_existingTask != null)
                     task.PreserveCreationTimestamp(_existingTask.CreatedAt);
                 string statusText = Convert.ToString(cmbStatus.SelectedItem);
