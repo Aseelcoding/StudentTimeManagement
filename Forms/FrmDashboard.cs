@@ -70,7 +70,7 @@ namespace StudentTimeManagement.Forms
 
                 TaskItem task = upcoming[i];
                 titles[i].Text = task.Title;
-                priorities[i].Text = task.ManualPriority.ToString();
+                priorities[i].Text = task.EffectivePriority.ToString();
                 string due = task.Deadline.HasValue
                     ? task.Deadline.Value.ToString("MMM d, yyyy h:mm tt")
                     : "No deadline";
