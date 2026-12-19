@@ -135,7 +135,7 @@ namespace StudentTimeManagement
 
                 JsonTaskStorage taskStorage = new JsonTaskStorage(Path.Combine(directory, "tasks.json"));
                 TaskManager taskManager = new TaskManager(taskStorage, new DeadlinePriorityCalculator());
-                StudentTaskService studentTasks = new StudentTaskService(currentStudent.StudentId, taskManager);
+                StudentTaskService studentTasks = new StudentTaskService(currentStudent.Username, taskManager);
                 ReminderManager reminderManager = new ReminderManager(taskStorage);
                 FrmMain main = new FrmMain(currentStudent, studentTasks, reminderManager);
                 main.LogoutRequested += delegate { currentStudent = null; main.Close(); };
