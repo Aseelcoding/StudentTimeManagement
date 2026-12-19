@@ -316,9 +316,8 @@
             this.cmbLanguage.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(250)))), ((int)(((byte)(251)))));
             this.cmbLanguage.FormattingEnabled = true;
             this.cmbLanguage.Items.AddRange(new object[] {
-            "English",
-            "Indonesian",
-            "Arabic"});
+            "English"});
+            this.cmbLanguage.SelectedIndex = 0;
             this.cmbLanguage.Location = new System.Drawing.Point(319, 50);
             this.cmbLanguage.Margin = new System.Windows.Forms.Padding(0, 8, 0, 8);
             this.cmbLanguage.Name = "cmbLanguage";
