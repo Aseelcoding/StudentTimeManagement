@@ -7,5 +7,6 @@ namespace StudentTimeManagement.Application.Interfaces
     {
         IList<StudentAccount> GetAll();
         void Add(StudentAccount account);
+        void Update(StudentAccount account);
     }
 }
