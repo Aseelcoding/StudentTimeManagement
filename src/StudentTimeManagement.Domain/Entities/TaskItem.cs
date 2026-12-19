@@ -41,6 +41,11 @@ namespace StudentTimeManagement.Domain.Entities
         }
 
         public Priority CalculatedPriority { get; private set; }
+        public bool IsPriorityAutomatic { get; private set; }
+        public Priority EffectivePriority
+        {
+            get { return IsPriorityAutomatic ? CalculatedPriority : ManualPriority; }
+        }
         public TaskStatus Status { get; private set; }
         public DateTime CreatedAt { get; private set; }
 
@@ -191,6 +196,11 @@ namespace StudentTimeManagement.Domain.Entities
             Priority calculated = calculator.CalculatePriority(this, now);
             ValidatePriority(calculated);
             CalculatedPriority = calculated;
+        }
+
+        public void SetPriorityMode(bool automatic)
+        {
+            IsPriorityAutomatic = automatic;
         }
 
         public void ChangeStatus(TaskStatus status)
