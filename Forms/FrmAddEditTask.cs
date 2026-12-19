@@ -57,6 +57,7 @@ namespace StudentTimeManagement.Forms
             btnAddSubtask.Click += delegate { AddSubtask(); };
             chkHasDeadline.CheckedChanged += delegate { UpdateDeadlineControls(); };
             rdoManualPriority.CheckedChanged += delegate { cmbPriority.Enabled = rdoManualPriority.Checked; };
+            rdoAutomaticPriority.CheckedChanged += delegate { cmbPriority.Enabled = rdoManualPriority.Checked; };
 
             chkSubtask1.CheckedChanged += delegate { SetSubtaskCompletion(0, chkSubtask1.Checked); };
             chkSubtask2.CheckedChanged += delegate { SetSubtaskCompletion(1, chkSubtask2.Checked); };
@@ -116,9 +117,9 @@ namespace StudentTimeManagement.Forms
                 }
 
                 _subtasks.AddRange(_existingTask.Subtasks);
-                LoadSubtasks();
             }
 
+            LoadSubtasks();
             UpdateDeadlineControls();
             ApplyPriorityMode();
         }
@@ -300,16 +301,16 @@ namespace StudentTimeManagement.Forms
             if (category == "Academic")
             {
                 AcademicTask old = _existingTask as AcademicTask;
-                string course = old == null ? PromptRequired("Course name", null) : old.CourseName;
+                string course = PromptRequired("Course name", old == null ? null : old.CourseName);
                 return new AcademicTask(taskId, _ownerId, title, description, deadline, priority, course);
             }
 
             if (category == "Work")
             {
                 WorkTask old = _existingTask as WorkTask;
-                string workplace = old == null ? PromptRequired("Workplace", null) : old.Workplace;
-                TimeSpan shiftStart = old == null ? dtpStartTime.Value.TimeOfDay : old.ShiftStart;
-                TimeSpan shiftEnd = old == null ? dtpEndTime.Value.TimeOfDay : old.ShiftEnd;
+                string workplace = PromptRequired("Workplace", old == null ? null : old.Workplace);
+                TimeSpan shiftStart = dtpStartTime.Value.TimeOfDay;
+                TimeSpan shiftEnd = dtpEndTime.Value.TimeOfDay;
                 return new WorkTask(taskId, _ownerId, title, description, deadline, priority,
                     workplace, shiftStart, shiftEnd);
             }
@@ -317,7 +318,7 @@ namespace StudentTimeManagement.Forms
             if (category == "Personal")
             {
                 PersonalTask old = _existingTask as PersonalTask;
-                string activity = old == null ? PromptRequired("Activity type", null) : old.ActivityType;
+                string activity = PromptRequired("Activity type", old == null ? null : old.ActivityType);
                 return new PersonalTask(taskId, _ownerId, title, description, deadline, priority,
                     activity, old != null && old.IsRecurring);
             }
@@ -325,7 +326,7 @@ namespace StudentTimeManagement.Forms
             if (category == "Event")
             {
                 EventTask old = _existingTask as EventTask;
-                string venue = old == null ? PromptRequired("Event venue", null) : old.Venue;
+                string venue = PromptRequired("Event venue", old == null ? null : old.Venue);
                 DateTime eventDate = _existingTask is EventTask
                     ? ((EventTask)_existingTask).StartTime.Date
                     : dtpDeadline.Value.Date;
@@ -347,8 +348,8 @@ namespace StudentTimeManagement.Forms
             if (category == "Organisational")
             {
                 OrganisationalTask old = _existingTask as OrganisationalTask;
-                string organisation = old == null ? PromptRequired("Organisation name", null) : old.OrganisationName;
-                string role = old == null ? PromptRequired("Your role", null) : old.Role;
+                string organisation = PromptRequired("Organisation name", old == null ? null : old.OrganisationName);
+                string role = PromptRequired("Your role", old == null ? null : old.Role);
                 return new OrganisationalTask(taskId, _ownerId, title, description, deadline, priority,
                     organisation, role);
             }
