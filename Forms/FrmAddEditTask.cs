@@ -246,6 +246,8 @@ namespace StudentTimeManagement.Forms
             try
             {
                 TaskItem task = BuildTask(title);
+                if (_existingTask != null)
+                    task.PreserveCreationTimestamp(_existingTask.CreatedAt);
                 string statusText = Convert.ToString(cmbStatus.SelectedItem);
                 TaskStatus status = statusText == "In Progress"
                     ? TaskStatus.InProgress
