@@ -100,6 +100,21 @@ namespace StudentTimeManagement.Forms
                     dtpDeadlineTime.Value = DateTime.Today.Add(_existingTask.Deadline.Value.TimeOfDay);
                 }
 
+                WorkTask existingWork = _existingTask as WorkTask;
+                if (existingWork != null)
+                {
+                    dtpStartTime.Value = DateTime.Today.Add(existingWork.ShiftStart);
+                    dtpEndTime.Value = DateTime.Today.Add(existingWork.ShiftEnd);
+                }
+
+                EventTask existingEvent = _existingTask as EventTask;
+                if (existingEvent != null)
+                {
+                    dtpDeadline.Value = existingEvent.StartTime;
+                    dtpStartTime.Value = DateTime.Today.Add(existingEvent.StartTime.TimeOfDay);
+                    dtpEndTime.Value = DateTime.Today.Add(existingEvent.EndTime.TimeOfDay);
+                }
+
                 _subtasks.AddRange(_existingTask.Subtasks);
                 LoadSubtasks();
             }
@@ -293,8 +308,10 @@ namespace StudentTimeManagement.Forms
             {
                 WorkTask old = _existingTask as WorkTask;
                 string workplace = old == null ? PromptRequired("Workplace", null) : old.Workplace;
+                TimeSpan shiftStart = old == null ? dtpStartTime.Value.TimeOfDay : old.ShiftStart;
+                TimeSpan shiftEnd = old == null ? dtpEndTime.Value.TimeOfDay : old.ShiftEnd;
                 return new WorkTask(taskId, _ownerId, title, description, deadline, priority,
-                    workplace, dtpStartTime.Value.TimeOfDay, dtpEndTime.Value.TimeOfDay);
+                    workplace, shiftStart, shiftEnd);
             }
 
             if (category == "Personal")
@@ -309,9 +326,17 @@ namespace StudentTimeManagement.Forms
             {
                 EventTask old = _existingTask as EventTask;
                 string venue = old == null ? PromptRequired("Event venue", null) : old.Venue;
-                DateTime eventDate = dtpDeadline.Value.Date;
+                DateTime eventDate = _existingTask is EventTask
+                    ? ((EventTask)_existingTask).StartTime.Date
+                    : dtpDeadline.Value.Date;
                 DateTime start = eventDate.Add(dtpStartTime.Value.TimeOfDay);
                 DateTime end = eventDate.Add(dtpEndTime.Value.TimeOfDay);
+                if (_existingTask is EventTask)
+                {
+                    EventTask oldEvent = (EventTask)_existingTask;
+                    start = eventDate.Add(oldEvent.StartTime.TimeOfDay);
+                    end = eventDate.Add(oldEvent.EndTime.TimeOfDay);
+                }
                 if (end <= start)
                     end = end.AddDays(1);
 
