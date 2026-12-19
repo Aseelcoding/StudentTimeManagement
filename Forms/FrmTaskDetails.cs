@@ -1,4 +1,7 @@
 ﻿using StudentTimeManagement.Forms.UI;
+using StudentTimeManagement.Application.Services;
+using StudentTimeManagement.Domain.Entities;
+using StudentTimeManagement.Domain.Enums;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -6,11 +9,7 @@ using System.Windows.Forms;
 
 namespace StudentTimeManagement.Forms
 {
-    /// <summary>
-    /// Task details screen of the Student Time Management System.
-    /// Presentation only: it renders mock data and keeps the layout responsive.
-    /// No business logic, no navigation, no data loading, no event wiring.
-    /// </summary>
+    /// <summary>Displays the selected task and exposes edit/delete actions.</summary>
     public partial class FrmTaskDetails : Form
     {
         private const int SectionCornerRadius = 10;
@@ -19,10 +18,97 @@ namespace StudentTimeManagement.Forms
         private static readonly Color BorderColor = Color.FromArgb(55, 65, 81);
 
         private bool _isLayingOut;
+        private readonly StudentTaskService _taskService;
+        private readonly TaskItem _task;
 
-        public FrmTaskDetails()
+        public event EventHandler EditRequested;
+        public event EventHandler TaskDeleted;
+
+        public FrmTaskDetails() : this(null, null)
         {
+        }
+
+        public FrmTaskDetails(StudentTaskService taskService, TaskItem task)
+        {
+            _taskService = taskService;
+            _task = task;
             InitializeComponent();
+            btnEditTask.Click += delegate { EditRequested?.Invoke(this, EventArgs.Empty); };
+            btnEditTaskFooter.Click += delegate { EditRequested?.Invoke(this, EventArgs.Empty); };
+            btnDeleteTask.Click += delegate { DeleteTask(); };
+            if (_task != null)
+                LoadTask(_task);
+        }
+
+        private void DeleteTask()
+        {
+            if (_task == null || _taskService == null)
+                return;
+
+            DialogResult answer = MessageBox.Show(this,
+                "Delete \"" + _task.Title + "\"? This action cannot be undone.",
+                "Delete Task", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (answer != DialogResult.Yes)
+                return;
+
+            if (_taskService.Delete(_task.TaskId))
+                TaskDeleted?.Invoke(this, EventArgs.Empty);
+            else
+                MessageBox.Show(this, "The task could not be found.", "Delete Task",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        private void LoadTask(TaskItem task)
+        {
+            lblPageTitle.Text = "Task Details";
+            lblPageSubtitle.Text = "Review the selected task.";
+            lblTaskTitle.Text = task.Title;
+            lblCategory.Text = task.Category.ToString();
+            lblTaskStatus.Text = task.Status == TaskStatus.InProgress ? "In Progress" : task.Status.ToString();
+            lblTaskPriority.Text = task.ManualPriority.ToString();
+            lblDeadline.Text = task.Deadline.HasValue ? task.Deadline.Value.ToString("MMM d, yyyy") : "No deadline";
+            lblDeadlineTime.Text = task.Deadline.HasValue ? task.Deadline.Value.ToString("h:mm tt") : string.Empty;
+            lblSchedulingDeadline.Text = task.Deadline.HasValue ? task.Deadline.Value.ToString("f") : "No deadline";
+            lblSchedulingDeadlineTime.Text = task.Deadline.HasValue ? task.Deadline.Value.ToString("h:mm tt") : string.Empty;
+            lblTaskDescription.Text = string.IsNullOrWhiteSpace(task.Description) ? "No description provided." : task.Description;
+            lblCreatedDate.Text = "Created: " + task.CreatedAt.ToString("MMM d, yyyy h:mm tt");
+            lblLastUpdated.Text = task.GetDetails();
+
+            int progress = (int)Math.Round(task.CalculateProgress());
+            prgTaskProgress.Value = Math.Max(prgTaskProgress.Minimum, Math.Min(prgTaskProgress.Maximum, progress));
+            lblProgressText.Text = progress + "%";
+
+            Label[] subtaskLabels = { lblSubtask1, lblSubtask2, lblSubtask3 };
+            Label[] subtaskChecks = { lblSubtaskCheck1, lblSubtaskCheck2, lblSubtaskCheck3 };
+            Panel[] subtaskCards = { pnlSubtask1, pnlSubtask2, pnlSubtask3 };
+            for (int i = 0; i < subtaskCards.Length; i++)
+            {
+                bool visible = i < task.Subtasks.Count;
+                subtaskCards[i].Visible = visible;
+                if (visible)
+                {
+                    subtaskLabels[i].Text = task.Subtasks[i].Title;
+                    subtaskChecks[i].Text = task.Subtasks[i].IsCompleted ? "✓" : "○";
+                }
+            }
+            lblSubtasksSubtitle.Text = task.Subtasks.Count + " subtasks";
+
+            Label[] reminderLabels = { lblReminder1, lblReminder2 };
+            Label[] reminderStatuses = { lblReminderStatus1, lblReminderStatus2 };
+            Panel[] reminderCards = { pnlReminder1, pnlReminder2 };
+            for (int i = 0; i < reminderCards.Length; i++)
+            {
+                bool visible = i < task.Reminders.Count;
+                reminderCards[i].Visible = visible;
+                if (visible)
+                {
+                    reminderLabels[i].Text = task.Reminders[i].GetMessage(task.Title)
+                        + " — " + task.Reminders[i].ReminderTime.ToString("g");
+                    reminderStatuses[i].Text = task.Reminders[i].IsTriggered ? "Triggered" : "Scheduled";
+                }
+            }
+            lblRemindersTitle.Text = "Reminders (" + task.Reminders.Count + ")";
         }
 
         // ---------------------------------------------------------------------
