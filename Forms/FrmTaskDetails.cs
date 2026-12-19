@@ -76,7 +76,7 @@ namespace StudentTimeManagement.Forms
             lblLastUpdated.Text = task.GetDetails();
 
             int progress = (int)Math.Round(task.CalculateProgress());
-            prgTaskProgress.Value = Math.Max(prgTaskProgress.Minimum, Math.Min(prgTaskProgress.Maximum, progress));
+            prgTaskProgress.Value = Math.Max(0, Math.Min(prgTaskProgress.Maximum, progress));
             lblProgressText.Text = progress + "%";
 
             Label[] subtaskLabels = { lblSubtask1, lblSubtask2, lblSubtask3 };
