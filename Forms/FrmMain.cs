@@ -81,13 +81,13 @@ namespace StudentTimeManagement.Forms
             try
             {
                 // Keep deadline-based reminders synchronized while the application is running.
-                _reminderManager.ScheduleAutomaticReminders(_student.StudentId);
+                _reminderManager.ScheduleAutomaticReminders(_student.Username);
 
                 Dictionary<string, string> taskTitles = new Dictionary<string, string>();
                 foreach (TaskItem task in _taskService.GetAll())
                     taskTitles[task.TaskId] = task.Title;
 
-                IList<Reminder> due = _reminderManager.GetDueReminders(_student.StudentId, DateTime.Now);
+                IList<Reminder> due = _reminderManager.GetDueReminders(_student.Username, DateTime.Now);
                 if (due.Count == 0)
                     return;
 
@@ -337,7 +337,7 @@ namespace StudentTimeManagement.Forms
                     return details;
                 case "add-edit-task":
                     FrmAddEditTask editor = new FrmAddEditTask(_taskService,
-                        _student == null ? null : _student.StudentId, selectedTask);
+                        _student == null ? null : _student.Username, selectedTask);
                     editor.TaskSaved += delegate { ShowPage("tasks"); };
                     return editor;
                 default: return null;
