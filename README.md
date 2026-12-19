@@ -1,93 +1,268 @@
 # Student Time and Priority Management System
 
-A Windows Forms desktop application designed to help students organize academic and non-academic responsibilities in one place. The project is built with C# and follows a layered architecture, with local JSON persistence so the core application can work offline.
+A Windows Forms desktop application that helps university students organize academic and non-academic responsibilities, track progress, manage deadlines, and receive reminders.
+
+The application is designed to work locally and offline. It uses JSON files for persistence and does not require a database server or an external university platform.
+
+## Features
+
+- **Account management:** Student registration, login, and password recovery using a one-time recovery code.
+- **Secure password storage:** Passwords and recovery codes are stored as PBKDF2-HMAC-SHA256 hashes with individual salts.
+- **Task management:** Create, edit, view, filter, and delete tasks.
+- **Task categories:** Academic, Work, Personal, Event, and Organisational.
+- **Task progress:** Track task status and completion through subtasks.
+- **Priority:** Set a manual priority or calculate a deadline-based priority.
+- **Calendar:** View tasks by due date and navigate between months.
+- **Reminders:** Create custom reminders and schedule automatic reminders based on task deadlines.
+- **In-app notifications:** Display due reminders inside the main application while it is running.
+- **Profile:** View account information, including the account creation date.
+- **Local data storage:** Store account and task data in JSON files under the current Windows user's Local Application Data directory.
+- **Data separation:** Task ownership is scoped to the account's unique username, not the student ID field.
 
 ## Technology Stack
 
-- **Language:** C#
-- **Desktop UI:** Windows Forms
-- **Framework:** .NET Framework 4.8
-- **Architecture:** Layered architecture (Domain, Application, Infrastructure, UI)
-- **Persistence:** Local JSON files
-- **Testing:** xUnit
-
-## Main Capabilities
-
-The solution includes implementation for the following areas:
-
-- **Task organization:** Academic, work, personal, event, and organisational task categories.
-- **Task details:** Due dates, status, progress, priority, subtasks, and reminders.
-- **Priority calculation:** A deadline-based priority calculation service.
-- **Local persistence:** JSON repositories for storing users and tasks on the local machine.
-- **Authentication:** User registration/login support with PBKDF2 password hashing.
-- **User data isolation:** Task operations are scoped to the authenticated user's owner ID.
-- **Calendar:** A calendar page connected to the task service.
-- **Reminder logic:** Services for scheduling automatic reminders, adding custom reminders, and retrieving due reminders.
-
-> **Implementation note:** Add, Edit, View Details, and task deletion are now connected to the task service in the task workflow branch. These changes are awaiting automated Windows build/test validation and interactive verification. Reminder delivery still needs end-to-end verification in the running application.
+| Area | Technology |
+|---|---|
+| Language | C# |
+| Desktop UI | Windows Forms |
+| Target framework | .NET Framework 4.8 |
+| Architecture | Layered architecture |
+| Persistence | JSON (DataContractJsonSerializer) |
+| Password hashing | PBKDF2-HMAC-SHA256 |
+| Automated tests | xUnit |
+| IDE | Visual Studio 2022 or compatible version |
+| CI | GitHub Actions on Windows |
 
 ## Architecture
 
-The project separates business rules, application use cases, infrastructure concerns, and the Windows Forms interface.
-
 | Layer | Responsibility |
 |---|---|
-| **Domain** | Core entities, enums, contracts, and domain rules. |
-| **Application** | Application services, use cases, DTOs, and validation. |
-| **Infrastructure** | JSON persistence, serialization, and implementation of repository contracts. |
-| **UI** | Windows Forms screens and user interaction. |
+| **Domain** | Entities, task categories, statuses, priorities, and domain contracts. |
+| **Application** | Authentication, registration, task operations, priority calculation, and reminder workflows. |
+| **Infrastructure** | JSON persistence and password hashing implementations. |
+| **Presentation (Forms)** | Windows Forms screens, navigation, input handling, and visual controls. |
 | **Tests** | Automated tests for domain, application, and infrastructure behavior. |
 
-### Dependency Direction
+### Dependency direction
 
-- Domain is independent of the other layers.
+- Domain has no dependency on the other application layers.
 - Application depends on Domain.
-- Infrastructure depends on Application and Domain.
-- The UI uses Application services; infrastructure dependencies are composed at application startup.
-- Tests reference the layers they verify.
+- Infrastructure implements interfaces defined by Application and uses Domain entities.
+- The WinForms application composes the services and infrastructure in Program.cs.
+- The test project references the components it verifies.
 
 ## Repository Structure
 
-```text
-StudentTimeManagement/
-├── Forms/                         # Windows Forms screens and controls
-├── Helpers/                       # UI/helper utilities
-├── Resources/                     # Application resources
-├── src/
-│   ├── StudentTimeManagement.Domain/
-│   ├── StudentTimeManagement.Application/
-│   └── StudentTimeManagement.Infrastructure/
-└── tests/
-    └── StudentTimeManagement.Tests/
-```
+    StudentTimeManagement/
+    ├── Forms/                                      # WinForms pages and reusable UI controls
+    │   ├── UI/                                     # RoundedButton, RoundedProgressBar, UiDrawing
+    │   ├── FrmLogin.cs
+    │   ├── FrmRegister.cs
+    │   ├── FrmForgotPassword.cs
+    │   ├── FrmMain.cs
+    │   ├── FrmDashboard.cs
+    │   ├── FrmTasks.cs
+    │   ├── FrmAddEditTask.cs
+    │   ├── FrmTaskDetails.cs
+    │   ├── FrmCalendar.cs
+    │   ├── FrmReminders.cs
+    │   ├── FrmProfile.cs
+    │   └── FrmSettings.cs
+    ├── src/
+    │   ├── StudentTimeManagement.Domain/
+    │   │   ├── Entities/
+    │   │   ├── Enums/
+    │   │   └── Interfaces/
+    │   ├── StudentTimeManagement.Application/
+    │   │   ├── Interfaces/
+    │   │   └── Services/
+    │   └── StudentTimeManagement.Infrastructure/
+    │       ├── Persistence/Json/
+    │       └── Storage/
+    ├── tests/
+    │   └── StudentTimeManagement.Tests/
+    │       ├── Application/
+    │       ├── Domain/
+    │       └── Infrastructure/
+    ├── .github/workflows/windows-build.yml
+    ├── Program.cs
+    └── README.md
+
+## Class Reference
+
+This section describes the implemented classes and their responsibilities. It reflects the current source tree.
+
+### Domain layer
+
+#### Entities
+
+| Class | Responsibility |
+|---|---|
+| TaskItem | Abstract base entity shared by all tasks. Holds identity, owner, title, description, deadline, priority, status, creation time, subtasks, and reminders. Provides progress, overdue, status, and reminder operations. |
+| AcademicTask | Represents coursework and academic tasks; stores the related course name. |
+| WorkTask | Represents employment tasks; stores workplace and shift start/end times. |
+| PersonalTask | Represents personal activities; stores activity type and recurrence information. |
+| EventTask | Represents events; stores venue and event start/end times. |
+| OrganisationalTask | Represents student-organisation responsibilities; stores organisation name and role. |
+| Subtask | Represents a smaller actionable item belonging to a task and tracks its completion state. |
+| Reminder | Represents an automatic or custom reminder, including its scheduled time, note, and triggered state. |
+| StudentAccount | Represents a student account and stores profile, password-hash, recovery-code-hash, and account-creation metadata. |
+
+#### Enums and contracts
+
+| Type | Responsibility |
+|---|---|
+| Category | Defines Academic, Work, Personal, Event, and Organisational task categories. |
+| Priority | Defines Low, Medium, and High priority values. |
+| TaskStatus | Defines Pending, InProgress, and Completed states. |
+| ReminderType | Distinguishes Automatic and Custom reminders. |
+| IPriorityCalculator | Defines the contract for calculating a task's priority. |
+
+### Application layer
+
+#### Interfaces
+
+| Interface | Responsibility |
+|---|---|
+| IStorage | Defines loading and saving task collections. |
+| IUserRepository | Defines account retrieval, creation, and update operations. |
+| IPasswordHasher | Defines password and recovery-code hashing. |
+| IPasswordVerifier | Defines password and recovery-code verification. |
+
+#### Services and supporting types
+
+| Class / Type | Responsibility |
+|---|---|
+| AuthenticationManager | Finds an account by username and verifies the supplied password. |
+| RegistrationManager | Validates registration data, creates a hashed password and recovery code, and saves the new account. |
+| PasswordRecoveryManager | Verifies a recovery code, resets the password, and rotates the recovery code after successful use. |
+| RecoveryCodeGenerator | Generates cryptographically random recovery codes and normalizes their input. |
+| PasswordHashResult | Carries a hash, salt, and iteration count between the application and hashing implementation. |
+| DeadlinePriorityCalculator | Calculates priority from the time remaining until a task deadline. |
+| TaskManager | Loads, filters, creates, updates, deletes, and changes the status of tasks. |
+| StudentTaskService | Scopes task operations to the authenticated account's unique username. |
+| ReminderManager | Schedules automatic reminders, creates custom reminders, and retrieves due reminders. |
+
+### Infrastructure layer
+
+| Class | Responsibility |
+|---|---|
+| JsonTaskStorage | Serializes supported task types, subtasks, and reminders to JSON; restores data from a backup when possible. |
+| JsonUserRepository | Stores student accounts in JSON, enforces username uniqueness, updates credentials, and supports backup recovery. |
+| Pbkdf2PasswordHasher | Implements PBKDF2-HMAC-SHA256 hashing and constant-time hash comparison. |
+
+### Presentation layer
+
+| Form / Control | Responsibility |
+|---|---|
+| FrmLogin | Accepts login credentials and exposes registration and password-recovery navigation. |
+| FrmRegister | Collects and validates new-account details. |
+| FrmForgotPassword | Collects username, recovery code, and replacement password. |
+| FrmMain | Hosts application pages, navigation, session context, and in-app reminder toasts. |
+| FrmDashboard | Displays an overview of the student's tasks and progress. |
+| FrmTasks | Lists, searches, filters, and deletes the student's tasks and opens task actions. |
+| FrmAddEditTask | Creates and edits tasks, category-specific details, and subtasks. |
+| FrmTaskDetails | Displays a selected task, its progress, subtasks, reminders, and delete/edit actions. |
+| FrmCalendar | Displays task deadlines in a navigable monthly calendar. |
+| FrmReminders | Lists, filters, and creates reminders. |
+| FrmProfile | Displays the authenticated student's profile and account information. |
+| FrmSettings | Displays the current settings interface. Preference persistence and functional settings are not implemented yet. |
+| RoundedButton | Reusable button with custom rounded visual styling and hover states. |
+| RoundedProgressBar | Reusable progress bar with custom visual styling. |
+| UiDrawing | Shared drawing helpers used by the custom UI controls and rounded panels. |
+
+### Test classes
+
+| Test class | Coverage focus |
+|---|---|
+| DeadlinePriorityCalculatorTests | Deadline-based priority rules. |
+| RegistrationManagerTests | Registration validation and password-recovery behavior. |
+| ReminderManagerTests | Automatic/custom reminder scheduling and due-reminder handling. |
+| TaskManagerTests | Task creation, retrieval, updates, deletion, and status changes. |
+| TaskCategoryTests | Task category and domain behavior. |
+| JsonUserRepositoryTests | Account JSON persistence, uniqueness, and backup recovery. |
+| Pbkdf2PasswordHasherTests | Password hash generation and verification. |
+| InMemoryStorage | In-memory task storage test double. |
+
+## Screenshots
+
+Create a folder named screenshots in the repository root. Save each screenshot using the corresponding form class name:
+
+    screenshots/
+    ├── FrmLogin.png
+    ├── FrmRegister.png
+    ├── FrmForgotPassword.png
+    ├── FrmMain.png
+    ├── FrmDashboard.png
+    ├── FrmTasks.png
+    ├── FrmAddEditTask.png
+    ├── FrmTaskDetails.png
+    ├── FrmCalendar.png
+    ├── FrmReminders.png
+    ├── FrmProfile.png
+    └── FrmSettings.png
+
+When the images are added, embed them in this section using relative Markdown image paths. The repository currently contains no committed form screenshots.
 
 ## Getting Started
 
 ### Requirements
 
-- Windows
-- Visual Studio 2022 (or a compatible Visual Studio version)
-- .NET Framework 4.8 Developer Pack
-- .NET Framework 4.8 targeting support in Visual Studio
+- Windows 10 or later.
+- Visual Studio 2022 (or a compatible version with .NET Framework project support).
+- .NET Framework 4.8 Developer Pack / targeting pack.
+- NuGet package restore access for the test project.
 
-### Build and Run
+### Build and run
 
-1. Clone or download this repository.
-2. Open the solution file in Visual Studio.
-3. Restore any required NuGet packages.
-4. Build the solution.
-5. Set the Windows Forms project as the startup project and run it.
+1. Clone this repository.
+2. Open StudentTimeManagement.slnx or StudentTimeManagement.csproj in Visual Studio.
+3. Restore NuGet packages if prompted.
+4. Set StudentTimeManagement as the startup project.
+5. Build the solution in Release or Debug configuration.
+6. Run the application.
 
-The application stores its local data under the current user's **Local Application Data** directory, in a `StudentTimeManagement` folder.
+### Local data location
 
-## Running Tests
+The application stores data under:
 
-Open the solution in Visual Studio, build the test project, then use **Test > Test Explorer** to discover and run the xUnit tests.
+    %LOCALAPPDATA%\StudentTimeManagement\
+    ├── users.json
+    ├── users.json.bak
+    ├── tasks.json
+    └── tasks.json.bak
 
-The test project includes coverage for task management, deadline-based priority calculation, registration, reminders, JSON repositories, password hashing, and task categories. Test execution should be verified against the current checkout; a successful CI run has not yet been confirmed.
+The files are created when the application saves account or task data. Do not commit personal account data or local task files to the repository.
 
-## Project Status
+### Run automated tests
 
-This is an active academic group project. Core task CRUD workflows are connected to the existing application services. Remaining work includes end-to-end reminder delivery verification, broader UI testing, and final validation on a Windows desktop.
+Run the tests from Visual Studio Test Explorer, or from a Windows terminal:
 
-The application is intended to support offline task management. Integration with external university platforms is optional and is not required for the core application.
+    dotnet test tests/StudentTimeManagement.Tests/StudentTimeManagement.Tests.csproj --configuration Release
+
+The GitHub Actions workflow rebuilds the .NET Framework 4.8 WinForms project and runs the xUnit test project on Windows for pushes to main and pull requests targeting main.
+
+## Known Limitations
+
+- Reminder notifications are delivered while the application is running; there is no background notification service after the application closes.
+- The Settings screen is currently a presentation interface; settings are not persisted or applied.
+- Task and account data are local to the Windows user profile. There is no cloud synchronization or multi-device sharing.
+- The Calendar displays tasks by their deadlines; it is not an external calendar integration.
+- The current task editor supports up to three subtasks per task.
+
+## Contributors
+
+The following GitHub accounts have authored commits in this repository's history:
+
+| GitHub account | Recorded author |
+|---|---|
+| [@Aseelcoding](https://github.com/Aseelcoding) | Aseel Ahmed |
+| [@risalahleles87-coder](https://github.com/risalahleles87-coder) | Risalah Magadina Leles |
+| [@shujaatfida512-cyber](https://github.com/shujaatfida512-cyber) | GitHub account name |
+| [@sulaiman206](https://github.com/sulaiman206) | GitHub account name |
+
+This list is based on Git commit authorship, not a verified roster of every member of the academic group. Add any group member who contributed outside the repository after confirming their preferred name and GitHub account.
+
+## Project Information
+
+This project was developed as an academic group project using C#, Windows Forms, layered architecture, and local JSON persistence.
